@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Expense Tracker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+      background: #f5f7fa;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 500px;
+      width: 100%;
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      height: fit-content;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #9a9ab5;
+      margin-bottom: 24px;
+    }
+
+    /* Summary Cards */
+    .summary {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      flex: 1;
+      background: #1a1a2e;
+      border-radius: 16px;
+      padding: 16px;
+      color: #fff;
+    }
+
+    .summary-card.total {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    .summary-card .label {
+      font-size: 12px;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .summary-card .value {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .summary-card .count {
+      font-size: 13px;
+      opacity: 0.6;
+      margin-top: 2px;
+    }
+
+    /* Add Expense Form */
+    .form-section {
+      background: #f8f9fd;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 24px;
+      border: 1px solid #eee;
+    }
+
+    .form-section h2 {
+      font-size: 16px;
+      color: #1a1a2e;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      flex: 1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #9a9ab5;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #e0e0e8;
+      border-radius: 12px;
+      font-size: 15px;
+      background: #fff;
+      color: #1a1a2e;
+      outline: none;
+      transition: all 0.2s;
+      font-family: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #1a1a2e;
+      box-shadow: 0 0 0 3px rgba(26, 26, 46, 0.08);
+    }
+
+    select {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%239a9ab5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 30px;
+      cursor: pointer;
+    }
+
+    .btn-add {
+      width: 100%;
+      padding: 14px;
+      background: #1a1a2e;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 4px;
+      font-family: inherit;
+    }
+
+    .btn-add:active {
+      transform: scale(0.97);
+      opacity: 0.9;
+    }
+
+    .btn-add:hover {
+      background: #2a2a4a;
+    }
+
+    /* Filter */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-chip {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1.5px solid #e0e0e8;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6b6b8d;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .filter-chip.active {
+      background: #1a1a2e;
+      color: #fff;
+      border-color: #1a1a2e;
+    }
+
+    .filter-chip:active {
+      transform: scale(0.95);
+    }
+
+    /* Expense List */
+    .expense-list {
+      list-style: none;
+    }
+
+    .expense-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f0f5;
+      gap: 12px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .expense-item:last-child {
+      border-bottom: none;
+    }
+
+    .category-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .expense-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .expense-desc {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .expense-meta {
+      font-size: 12px;
+      color: #9a9ab5;
+      margin-top: 2px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .expense-amount {
+      font-weight: 700;
+      font-size: 15px;
+      color: #1a1a2e;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .btn-delete {
+      background: none;
+      border: none;
+      color: #c4c4d6;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: all 0.2s;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .btn-delete:active {
+      color: #ff5a5f;
+      background: #fff0f0;
+      transform: scale(0.9);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #9a9ab5;
+    }
+
+    .empty-state .empty-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state p {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .empty-state small {
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* Category Breakdown */
+    .breakdown {
+      margin-top: 24px;
+      background: #f8f9fd;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid #eee;
+    }
+
+    .breakdown h2 {
+      font-size: 16px;
+      color: #1a1a2e;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .breakdown-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .breakdown-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .breakdown-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #6b6b8d;
+      min-width: 70px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breakdown-bar {
+      flex: 1;
+      height: 8px;
+      background: #e8e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .breakdown-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+      min-width: 2px;
+    }
+
+    .breakdown-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a2e;
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .category-colors {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 6px;
+    }
+
+    /* Category colors */
+    .cat-food {
+      background: #ff6b6b;
+    }
+    .cat-transport {
+      background: #4ecdc4;
+    }
+    .cat-shopping {
+      background: #a29bfe;
+    }
+    .cat-bills {
+      background: #ffd93d;
+    }
+    .cat-entertainment {
+      background: #6c5ce7;
+    }
+    .cat-other {
+      background: #b2bec3;
+    }
+
+    .category-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .cat-icon-food {
+      background: rgba(255, 107, 107, 0.15);
+    }
+    .cat-icon-transport {
+      background: rgba(78, 205, 196, 0.15);
+    }
+    .cat-icon-shopping {
+      background: rgba(162, 155, 254, 0.15);
+    }
+    .cat-icon-bills {
+      background: rgba(255, 217, 61, 0.15);
+    }
+    .cat-icon-entertainment {
+      background: rgba(108, 92, 231, 0.15);
+    }
+    .cat-icon-other {
+      background: rgba(178, 190, 195, 0.15);
+    }
+
+    /* Success toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1a1a2e;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 400px) {
+      .app {
+        padding: 16px 14px;
+      }
+      .summary-card .value {
+        font-size: 20px;
+      }
+      .form-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>?? Expense Tracker</h1>
+    <p class="subtitle">Track your spending easily</p>
+
+    <!-- Summary -->
+    <div class="summary">
+      <div class="summary-card total">
+        <div class="label">Total Spent</div>
+        <div class="value" id="totalAmount">$0.00</div>
+        <div class="count" id="expenseCount">0 expenses</div>
+      </div>
+    </div>
+
+    <!-- Add Expense Form -->
+    <div class="form-section">
+      <h2>?? Add Expense</h2>
+      <div class="form-row">
+        <div class="form-group" style="flex: 0.7;">
+          <label>Amount</label>
+          <input type="number" id="amount" placeholder="0.00" step="0.01" min="0" inputmode="decimal">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="category">
+            <option value="food">?? Food</option>
+            <option value="transport">?? Transport</option>
+            <option value="shopping">??? Shopping</option>
+            <option value="bills">?? Bills</option>
+            <option value="entertainment">?? Entertainment</option>
+            <option value="other">?? Other</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-add" id="addBtn">+ Add Expense</button>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="food">?? Food</button>
+      <button class="filter-chip" data-filter="transport">?? Transport</button>
+      <button class="filter-chip" data-filter="shopping">??? Shopping</button>
+      <button class="filter-chip" data-filter="bills">?? Bills</button>
+      <button class="filter-chip" data-filter="entertainment">?? Entertainment</button>
+      <button class="filter-chip" data-filter="other">?? Other</button>
+    </div>
+
+    <!-- Expense List -->
+    <ul class="expense-list" id="expenseList"></ul>
+
+    <!-- Category Breakdown -->
+    <div class="breakdown">
+      <h2>?? Breakdown</h2>
+      <div id="breakdownContainer"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Expense added ?</div>
+
+  <script>
+    (function() {
+      // ---------- Data ----------
+      let expenses = [];
+      let currentFilter = 'all';
+
+      // Category config
+      const categories = {
+        food: { label: 'Food', emoji: '??', color: '#ff6b6b' },
+        transport: { label: 'Transport', emoji: '??', color: '#4ecdc4' },
+        shopping: { label: 'Shopping', emoji: '???', color: '#a29bfe' },
+        bills: { label: 'Bills', emoji: '??', color: '#ffd93d' },
+        entertainment: { label: 'Entertainment', emoji: '??', color: '#6c5ce7' },
+        other: { label: 'Other', emoji: '??', color: '#b2bec3' }
+      };
+
+      // ---------- DOM Elements ----------
+      const amountInput = document.getElementById('amount');
+      const categorySelect = document.getElementById('category');
+      const addBtn = document.getElementById('addBtn');
+      const totalAmountEl = document.getElementById('totalAmount');
+      const expenseCountEl = document.getElementById('expenseCount');
+      const expenseListEl = document.getElementById('expenseList');
+      const filterBar = document.getElementById('filterBar');
+      const breakdownContainer = document.getElementById('breakdownContainer');
+      const toast = document.getElementById('toast');
+
+      // ---------- Utility ----------
+      function formatMoney(num) {
+        return num.toLocaleString('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 1800);
+      }
+
+      // ---------- Render Functions ----------
+      function renderSummary() {
+        const filtered = currentFilter === 'all' ? expenses : expenses.filter(e => e.category === currentFilter);
+        const total = filtered.reduce((sum, e) => sum + e.amount, 0);
+        totalAmountEl.textContent = formatMoney(total);
+        expenseCountEl.textContent = filtered.length + (filtered.length === 1 ? ' expense' : ' expenses');
+      }
+
+      function renderBreakdown() {
+        // Calculate totals for each category (all expenses)
+        const catTotals = {};
+        let overallTotal = 0;
+        expenses.forEach(e => {
+          if (!catTotals[e.category]) catTotals[e.category] = 0;
+          catTotals[e.category] += e.amount;
+          overallTotal += e.amount;
+        });
+
+        let html = '';
+        Object.keys(categories).forEach(catKey => {
+          const cat = categories[catKey];
+          const total = catTotals[catKey] || 0;
+          const percentage = overallTotal > 0 ? (total / overallTotal) * 100 : 0;
+          html += `
+            <div class="breakdown-item">
+              <span class="breakdown-label">
+                <span class="category-colors" style="background:${cat.color};"></span>
+                ${cat.emoji} ${cat.label}
+              </span>
+              <div class="breakdown-bar">
+                <div class="breakdown-fill" style="width:${percentage}%; background:${cat.color};"></div>
+              </div>
+              <span class="breakdown-value">${formatMoney(total)}</span>
+            </div>
+          `;
+        });
+        breakdownContainer.innerHTML = html;
+      }
+
+      function renderExpenses() {
+        const filtered = expenses.filter(e => currentFilter === 'all' || e.category === currentFilter);
+        expenseListEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          expenseListEl.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">??</div>
+              <p>No expenses yet</p>
+              <small>Add an expense to get started</small>
+            </div>
+          `;
+          renderSummary();
+          renderBreakdown();
+          return;
+        }
+
+        filtered.forEach(exp => {
+          const cat = categories[exp.category] || categories.other;
+          const li = document.createElement('li');
+          li.className = 'expense-item';
+          li.innerHTML = `
+            <div class="category-icon cat-icon-${exp.category}">${cat.emoji}</div>
+            <div class="expense-details">
+              <div class="expense-desc">${cat.label}</div>
+              <div class="expense-meta">${new Date(exp.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} • ${formatMoney(exp.amount)}</div>
+            </div>
+            <div class="expense-amount">${formatMoney(exp.amount)}</div>
+            <button class="btn-delete" data-id="${exp.id}" aria-label="Delete">?</button>
+          `;
+          expenseListEl.appendChild(li);
+        });
+
+        // Add delete listeners
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = this.dataset.id;
+            expenses = expenses.filter(e => e.id !== id);
+            renderAll();
+            showToast('Expense deleted');
+          });
+        });
+
+        renderSummary();
+      }
+
+      function renderAll() {
+        renderExpenses();
+        renderBreakdown();
+        renderSummary();
+      }
+
+      // ---------- Add Expense ----------
+      function addExpense() {
+        const amount = parseFloat(amountInput.value);
+        if (isNaN(amount) || amount <= 0) {
+          amountInput.focus();
+          amountInput.style.borderColor = '#ff5a5f';
+          setTimeout(() => { amountInput.style.borderColor = ''; }, 400);
+          showToast('Enter a valid amount');
+          return;
+        }
+        const category = categorySelect.value;
+        const expense = {
+          id: Date.now() + Math.random().toString(16).slice(2),
+          amount: Math.round(amount * 100) / 100,
+          category: category,
+          timestamp: Date.now()
+        };
+        expenses.push(expense);
+        amountInput.value = '';
+        // Optional: keep last category selected
+        renderAll();
+        showToast('Expense added ?');
+      }
+
+      // ---------- Filter ----------
+      function setFilter(filter) {
+        currentFilter = filter;
+        // update active chip
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+          const chipFilter = chip.dataset.filter;
+          console.log(chipFilter, filter);
+          chip.classList.toggle('active', chipFilter === filter);
+        });
+        renderAll();
+      }
+
+      // ---------- Event Listeners ----------
+      addBtn.addEventListener('click', addExpense);
+
+      amountInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addExpense();
+        }
+      });
+
+      filterBar.addEventListener('click', (e) => {
+        if (e.target.classList.contains('filter-chip')) {
+          setFilter(e.target.dataset.filter);
+        }
+      });
+
+      // ---------- Init ----------
+      // Load some sample data (optional, but makes it feel alive)
+      const sample = [
+        { id: 1, amount: 12.50, category: 'food', timestamp: Date.now() - 86400000 * 0.2 },
+        { id: 2, amount: 3.70, category: 'transport', timestamp: Date.now() - 86400000 * 0.5 },
+        { id: 3, amount: 56.00, category: 'shopping', timestamp: Date.now() - 86400000 * 1.2 },
+        { id: 4, amount: 85.20, category: 'bills', timestamp: Date.now() - 86400000 * 2.0 },
+        { id: 5, amount: 22.90, category: 'entertainment', timestamp: Date.now() - 86400000 * 3.0 },
+        { id: 6, amount: 9.99, category: 'other', timestamp: Date.now() - 86400000 * 0.8 }
+      ];
+      expenses = sample.map(s => ({
+        id: s.id.toString() + s.id, // unique enough
+        amount: s.amount,
+        category: s.category,
+        timestamp: s.timestamp
+      }));
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
