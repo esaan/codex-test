@@ -1,3 +1,4 @@
+file="bookmarksweep-scan-dedupe-organize-bookmarks.html"
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,980 +7,104 @@
 <title>BookmarkSweep — Scan, Dedupe & Organize Bookmarks</title>
 <style>
   :root {
-    --bg: #f6f7fb;
-    --surface: #ffffff;
-    --surface-2: #f1f3f9;
-    --border: #e2e6f0;
-    --border-strong: #cbd2e3;
-    --text: #161b26;
-    --text-muted: #5e677d;
-    --text-soft: #8892a8;
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --primary-soft: #eef2ff;
-    --success: #059669;
-    --success-soft: #ecfdf5;
-    --warning: #d97706;
-    --warning-soft: #fffbeb;
-    --danger: #dc2626;
-    --danger-soft: #fef2f2;
-    --radius: 12px;
-    --radius-sm: 8px;
-    --shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
-    --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+    --bg: #f6f7fb; --surface: #ffffff; --surface-2: #f1f3f9;
+    --border: #e2e6f0; --border-strong: #cbd2e3;
+    --text: #161b26; --text-muted: #5e677d; --text-soft: #8892a8;
+    --primary: #4f46e5; --primary-hover: #4338ca; --primary-soft: #eef2ff;
+    --success: #059669; --success-soft: #ecfdf5;
+    --warning: #d97706; --warning-soft: #fffbeb;
+    --danger: #dc2626; --danger-soft: #fef2f2;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.04);
+    --shadow-md: 0 8px 24px rgba(16,24,40,.08);
     --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: var(--font);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* Header */
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 40;
-  }
-
-  .header-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 14px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .brand-logo {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-  }
-
-  .brand h1 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .brand span {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    display: block;
-  }
-
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .privacy-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--success);
-    background: var(--success-soft);
-    padding: 5px 11px;
-    border-radius: 999px;
-    border: 1px solid #a7f3d0;
-  }
-
-  /* Buttons */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 8px 14px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    font-family: inherit;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    white-space: nowrap;
-  }
-
-  .btn:hover:not(:disabled) {
-    background: var(--surface-2);
-    border-color: var(--border-strong);
-  }
-
-  .btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  .btn-primary {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-  }
-
-  .btn-primary:hover:not(:disabled) {
-    background: var(--primary-hover);
-    border-color: var(--primary-hover);
-  }
-
-  .btn-danger {
-    background: var(--danger-soft);
-    border-color: #fecaca;
-    color: var(--danger);
-  }
-
-  .btn-danger:hover:not(:disabled) {
-    background: #fee2e2;
-  }
-
-  .btn-sm {
-    padding: 5px 10px;
-    font-size: 0.8rem;
-  }
-
-  .btn-ghost {
-    border-color: transparent;
-    background: transparent;
-  }
-
-  .btn-ghost:hover:not(:disabled) {
-    background: var(--surface-2);
-    border-color: transparent;
-  }
-
-  /* Main layout */
-  main {
-    max-width: 1280px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 24px;
-    flex: 1;
-  }
-
-  /* Upload / Landing screen */
-  .landing {
-    max-width: 780px;
-    margin: 28px auto;
-  }
-
-  .dropzone {
-    background: var(--surface);
-    border: 2px dashed var(--border-strong);
-    border-radius: 18px;
-    padding: 52px 32px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: var(--shadow);
-  }
-
-  .dropzone:hover, .dropzone.dragover {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-    transform: translateY(-1px);
-  }
-
-  .dropzone-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
-    background: var(--primary-soft);
-    color: var(--primary);
-    display: grid;
-    place-items: center;
-    margin: 0 auto 18px;
-  }
-
-  .dropzone h2 {
-    font-size: 1.35rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-    letter-spacing: -0.02em;
-  }
-
-  .dropzone p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    max-width: 500px;
-    margin: 0 auto 22px;
-  }
-
-  .dropzone-actions {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
-    margin-top: 24px;
-  }
-
-  .feature-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-  }
-
-  .feature-card h3 {
-    font-size: 0.9rem;
-    margin-bottom: 4px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .feature-card p {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  /* Workspace */
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+  .header-inner { max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; display:grid; place-items:center; box-shadow: 0 4px 12px rgba(79,70,229,.25); }
+  .brand h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; }
+  .brand span { font-size: .78rem; color: var(--text-muted); display: block; }
+  .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .privacy-pill { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 500; color: var(--success); background: var(--success-soft); padding: 5px 11px; border-radius: 999px; border: 1px solid #a7f3d0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 14px; font-size: .875rem; font-weight: 600; font-family: inherit; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; transition: all .15s ease; white-space: nowrap; }
+  .btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--border-strong); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn-sm { padding: 5px 10px; font-size: .8rem; }
+  main { max-width: 1280px; width: 100%; margin: 0 auto; padding: 24px; }
+  .landing { max-width: 780px; margin: 28px auto; }
+  .dropzone { background: var(--surface); border: 2px dashed var(--border-strong); border-radius: 18px; padding: 52px 32px; text-align: center; cursor: pointer; transition: all .2s ease; box-shadow: var(--shadow); }
+  .dropzone:hover, .dropzone.dragover { border-color: var(--primary); background: var(--primary-soft); }
+  .dropzone-icon { width: 60px; height: 60px; border-radius: 16px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; margin: 0 auto 18px; }
+  .dropzone h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -.02em; }
+  .dropzone p { color: var(--text-muted); font-size: .95rem; max-width: 500px; margin: 0 auto 22px; }
+  .dropzone-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
   .hidden { display: none !important; }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    box-shadow: var(--shadow);
-  }
-
-  .stat-label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .stat-value {
-    font-size: 1.65rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .stat-sub {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-top: 4px;
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 8px;
-    font-size: 0.73rem;
-    font-weight: 600;
-    border-radius: 999px;
-    background: var(--surface-2);
-    color: var(--text-muted);
-  }
-
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 14px; margin-bottom: 20px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+  .stat-label { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); margin-bottom: 6px; }
+  .stat-value { font-size: 1.65rem; font-weight: 700; letter-spacing: -.02em; display: flex; align-items: baseline; gap: 8px; }
+  .stat-sub { font-size: .8rem; color: var(--text-muted); margin-top: 4px; }
+  .badge { display: inline-flex; align-items: center; padding: 2px 8px; font-size: .73rem; font-weight: 600; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); }
   .badge-primary { background: var(--primary-soft); color: var(--primary); }
-  .badge-success { background: var(--success-soft); color: var(--success); }
   .badge-warning { background: var(--warning-soft); color: var(--warning); }
-  .badge-danger { background: var(--danger-soft); color: var(--danger); }
-
-  /* Tabs */
-  .tabs-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
-  }
-
-  .tabs {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .tab-btn {
-    padding: 8px 14px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--text-muted);
-    font-family: inherit;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: all 0.15s ease;
-  }
-
-  .tab-btn:hover {
-    color: var(--text);
-    background: var(--surface-2);
-  }
-
-  .tab-btn.active {
-    background: var(--surface);
-    color: var(--primary);
-    border-color: var(--border);
-    box-shadow: var(--shadow);
-  }
-
-  .export-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  /* Panels */
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-  }
-
-  .panel-header {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .panel-header h2 {
-    font-size: 1rem;
-    font-weight: 700;
-  }
-
-  .panel-body {
-    padding: 20px;
-  }
-
-  /* Settings Grid */
-  .settings-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 18px;
-  }
-
-  .mode-cards {
-    display: grid;
-    gap: 10px;
-  }
-
-  .mode-card {
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    cursor: pointer;
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    transition: all 0.15s ease;
-  }
-
-  .mode-card:hover {
-    border-color: var(--border-strong);
-    background: var(--surface-2);
-  }
-
-  .mode-card.selected {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-  }
-
-  .mode-card input[type="radio"] {
-    margin-top: 3px;
-    accent-color: var(--primary);
-  }
-
-  .mode-card strong {
-    display: block;
-    font-size: 0.9rem;
-    margin-bottom: 2px;
-  }
-
-  .mode-card small {
-    color: var(--text-muted);
-    font-size: 0.8rem;
-  }
-
-  .toggle-list {
-    display: grid;
-    gap: 12px;
-  }
-
-  .toggle-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-    cursor: pointer;
-  }
-
-  .toggle-row strong {
-    display: block;
-    font-size: 0.88rem;
-    font-weight: 600;
-  }
-
-  .toggle-row small {
-    display: block;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-  }
-
-  .switch {
-    position: relative;
-    width: 40px;
-    height: 22px;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
-  .slider {
-    position: absolute;
-    inset: 0;
-    background: #cbd5e1;
-    border-radius: 999px;
-    transition: 0.2s;
-  }
-
-  .slider::before {
-    content: "";
-    position: absolute;
-    height: 16px;
-    width: 16px;
-    left: 3px;
-    bottom: 3px;
-    background: white;
-    border-radius: 50%;
-    transition: 0.2s;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
-  }
-
-  .switch input:checked + .slider {
-    background: var(--primary);
-  }
-
-  .switch input:checked + .slider::before {
-    transform: translateX(18px);
-  }
-
-  .form-row {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  select, input[type="text"], input[type="url"] {
-    font-family: inherit;
-    font-size: 0.87rem;
-    padding: 7px 10px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--text);
-    outline: none;
-  }
-
-  select:focus, input[type="text"]:focus, input[type="url"]:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
-  }
-
-  /* Duplicates view */
-  .dup-group {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    margin-bottom: 14px;
-    overflow: hidden;
-  }
-
-  .dup-group-header {
-    background: var(--surface-2);
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .dup-norm-url {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--text);
-    word-break: break-all;
-  }
-
-  .dup-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--border);
-    transition: background 0.12s;
-  }
-
-  .dup-item:last-child { border-bottom: none; }
-  .dup-item.is-kept { background: #f0fdf4; }
-  .dup-item.is-dropped { opacity: 0.65; }
-
-  .dup-item-info {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .dup-item-title {
-    font-weight: 600;
-    font-size: 0.88rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .dup-item-meta {
-    font-size: 0.77rem;
-    color: var(--text-muted);
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 2px;
-  }
-
-  /* Explorer / Tree View */
-  .explorer {
-    display: grid;
-    grid-template-columns: 270px 1fr;
-    min-height: 540px;
-  }
-
-  @media (max-width: 820px) {
-    .explorer { grid-template-columns: 1fr; }
-    .folder-sidebar { border-right: none !important; border-bottom: 1px solid var(--border); max-height: 240px; }
-  }
-
-  .folder-sidebar {
-    border-right: 1px solid var(--border);
-    padding: 12px;
-    overflow-y: auto;
-    max-height: 640px;
-    background: #fafbfd;
-  }
-
-  .folder-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 7px 10px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    color: var(--text);
-    transition: background 0.12s;
-    user-select: none;
-  }
-
-  .folder-item:hover { background: var(--surface-2); }
-  .folder-item.active {
-    background: var(--primary-soft);
-    color: var(--primary);
-    font-weight: 600;
-  }
-
-  .folder-item-left {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-  }
-
-  .folder-name {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .bookmark-pane {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .pane-toolbar {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    background: var(--surface);
-  }
-
-  .search-input {
-    flex: 1;
-    min-width: 180px;
-    max-width: 340px;
-  }
-
-  .bookmark-list {
-    overflow-y: auto;
-    max-height: 580px;
-  }
-
-  .bm-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--border);
-    transition: background 0.1s;
-  }
-
-  .bm-row:hover { background: #f9fafc; }
-
-  .bm-avatar {
-    width: 30px;
-    height: 30px;
-    border-radius: 7px;
-    display: grid;
-    place-items: center;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #fff;
-    flex-shrink: 0;
-    text-transform: uppercase;
-  }
-
-  .bm-main {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .bm-title {
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--text);
-    text-decoration: none;
-    display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .bm-title:hover { color: var(--primary); text-decoration: underline; }
-
-  .bm-url {
-    font-size: 0.77rem;
-    color: var(--text-muted);
-    font-family: var(--mono);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: block;
-  }
-
-  .bm-tags {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 3px;
-    flex-wrap: wrap;
-  }
-
-  .bm-actions {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-
-  /* Hygiene / Insights */
-  .insights-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 18px;
-  }
-
-  .domain-bar-row {
-    margin-bottom: 10px;
-  }
-
-  .domain-bar-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.83rem;
-    margin-bottom: 4px;
-  }
-
-  .domain-bar-track {
-    height: 8px;
-    background: var(--surface-2);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .domain-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--primary), #818cf8);
-    border-radius: 999px;
-  }
-
-  .diff-item {
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.8rem;
-  }
-
-  .diff-item:last-child { border-bottom: none; }
-
-  .diff-old {
-    font-family: var(--mono);
-    color: var(--danger);
-    text-decoration: line-through;
-    word-break: break-all;
-    font-size: 0.75rem;
-  }
-
-  .diff-new {
-    font-family: var(--mono);
-    color: var(--success);
-    word-break: break-all;
-    font-size: 0.75rem;
-  }
-
-  /* Empty state */
-  .empty-state {
-    text-align: center;
-    padding: 46px 20px;
-    color: var(--text-muted);
-  }
-
-  /* Modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.5);
-    display: grid;
-    place-items: center;
-    z-index: 100;
-    padding: 16px;
-  }
-
-  .modal {
-    background: var(--surface);
-    border-radius: 14px;
-    max-width: 560px;
-    width: 100%;
-    box-shadow: var(--shadow-md);
-    overflow: hidden;
-    max-height: 90vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .modal-header {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .modal-body {
-    padding: 20px;
-    overflow-y: auto;
-    font-size: 0.9rem;
-  }
-
-  .modal-body h4 {
-    margin: 14px 0 6px;
-    font-size: 0.92rem;
-  }
-
-  .modal-body h4:first-child { margin-top: 0; }
-
-  .modal-body p, .modal-body li {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
-
-  .modal-body ul {
-    padding-left: 18px;
-    margin-bottom: 10px;
-  }
-
-  .modal-footer {
-    padding: 12px 20px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    background: #161b26;
-    color: #fff;
-    padding: 11px 16px;
-    border-radius: 10px;
-    font-size: 0.86rem;
-    font-weight: 500;
-    box-shadow: var(--shadow-md);
-    z-index: 120;
-    opacity: 0;
-    transform: translateY(10px);
-    pointer-events: none;
-    transition: all 0.2s ease;
-  }
-
-  .toast.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .field-group {
-    margin-bottom: 14px;
-  }
-
-  .field-group label {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin-bottom: 5px;
-  }
-
-  .field-group input, .field-group select {
-    width: 100%;
-  }
-
-  .manual-banner {
-    background: var(--warning-soft);
-    border: 1px solid #fde68a;
-    color: #92400e;
-    padding: 9px 14px;
-    border-radius: var(--radius-sm);
-    font-size: 0.82rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-  }
+  .badge-success { background: var(--success-soft); color: var(--success); }
+  .tabs-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-muted); font-family: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all .15s ease; }
+  .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+  .tab-btn.active { background: var(--surface); color: var(--primary); border-color: var(--border); box-shadow: var(--shadow); }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .panel-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .panel-header h2 { font-size: 1rem; font-weight: 700; }
+  .panel-body { padding: 20px; }
+  .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap: 18px; }
+  .toggle-list { display: grid; gap: 12px; }
+  .toggle-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; cursor: pointer; }
+  .toggle-row strong { display: block; font-size: .88rem; font-weight: 600; }
+  .toggle-row small { display: block; font-size: .78rem; color: var(--text-muted); }
+  .switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; margin-top: 2px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; transition: .2s; }
+  .slider::before { content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(18px); }
+  .form-row { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  select, input[type="text"] { font-family: inherit; font-size: .87rem; padding: 7px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); outline: none; }
+  select:focus, input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
+  .empty-state { text-align: center; padding: 46px 20px; color: var(--text-muted); }
+  .toast { position: fixed; bottom: 22px; right: 22px; background: #161b26; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: .86rem; font-weight: 500; box-shadow: var(--shadow-md); z-index: 120; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .2s ease; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .domain-preview-item { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .85rem; display: flex; justify-content: space-between; gap: 10px; }
+  .domain-preview-item:last-child { border-bottom: none; }
 </style>
 </head>
 <body>
-
 <header>
   <div class="header-inner">
     <div class="brand">
       <div class="brand-logo" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-        </svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
       </div>
-      <div>
-        <h1>BookmarkSweep</h1>
-        <span>Browser Bookmark Scanner, Deduplicator &amp; Organizer</span>
-      </div>
+      <div><h1>BookmarkSweep</h1><span>Browser Bookmark Scanner, Deduplicator &amp; Organizer</span></div>
     </div>
     <div class="header-actions">
-      <span class="privacy-pill" title="All parsing and processing runs locally in your browser">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        100% Local &amp; Private
-      </span>
-      <button class="btn btn-sm" id="btnHelp">How to Export Bookmarks?</button>
+      <span class="privacy-pill">100% Local &amp; Private</span>
       <button class="btn btn-sm hidden" id="btnLoadAnother">Load New File</button>
     </div>
   </div>
 </header>
-
 <main>
-  <!-- Landing / File Import -->
   <section id="landingView" class="landing">
     <div class="dropzone" id="dropzone">
       <input type="file" id="fileInput" accept=".html,.htm,.json" class="hidden" />
       <div class="dropzone-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="17 8 12 3 7 8"/>
-          <line x1="12" y1="3" x2="12" y2="15"/>
-        </svg>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
       </div>
       <h2>Drop your browser bookmarks file here</h2>
       <p>Supports standard <strong>Netscape Bookmarks HTML</strong> exported from Chrome, Edge, Firefox, Safari, or Brave, plus <strong>Firefox JSON</strong> backups.</p>
@@ -988,151 +113,68 @@
         <button class="btn" id="btnLoadSample">Try with Sample Bookmarks</button>
       </div>
     </div>
-
-    <div class="feature-grid">
-      <div class="feature-card">
-        <h3>Smart Deduplication</h3>
-        <p>Detects exact duplicates and near-duplicates differing by <code>http/https</code>, <code>www.</code>, trailing slashes, or UTM tracking params.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Auto-Categorization</h3>
-        <p>Automatically sorts messy folders into clean topic folders (Dev, AI, Design, Reading, Finance, etc.) or groups by website domain.</p>
-      </div>
-      <div class="feature-card">
-        <h3>URL Hygiene &amp; Re-Import</h3>
-        <p>Strips tracking parameters, removes empty folders, lets you edit folders/links, and exports a clean HTML file ready to re-import.</p>
-      </div>
-    </div>
   </section>
 
-  <!-- Main Workspace -->
   <section id="workspaceView" class="hidden">
-    <div id="manualEditBanner" class="manual-banner hidden">
-      <span>You have manual edits applied to the organized tree. Changing pipeline settings will ask or rebuild from rules.</span>
-      <button class="btn btn-sm" id="btnRebuildFromRules">Reset Manual Edits &amp; Rebuild</button>
-    </div>
-
-    <!-- Stats Summary -->
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">
-          <span>Bookmarks</span>
-          <span class="badge badge-primary" id="statFileName">file</span>
-        </div>
-        <div class="stat-value">
-          <span id="statAfterCount">0</span>
-          <span style="font-size:0.9rem;color:var(--text-soft);font-weight:500;">/ <span id="statRawCount">0</span></span>
-        </div>
+        <div class="stat-label">Bookmarks</div>
+        <div class="stat-value"><span id="statAfterCount">0</span><span style="font-size:.9rem;color:var(--text-soft);font-weight:500;">/ <span id="statRawCount">0</span></span></div>
         <div class="stat-sub" id="statRemovedSummary">0 removed</div>
       </div>
-
       <div class="stat-card">
-        <div class="stat-label">
-          <span>Duplicates Found</span>
-          <span class="badge badge-warning" id="statDupGroupsBadge">0 groups</span>
-        </div>
+        <div class="stat-label">Duplicates Found</div>
         <div class="stat-value" id="statDupCount">0</div>
         <div class="stat-sub" id="statDupSub">0 redundant copies removed</div>
       </div>
-
       <div class="stat-card">
-        <div class="stat-label">
-          <span>URL Hygiene</span>
-          <span class="badge badge-success">Cleaned</span>
-        </div>
-        <div class="stat-value" id="statCleanedCount">0</div>
-        <div class="stat-sub" id="statCleanedSub">0 trackers stripped, 0 upgraded</div>
+        <div class="stat-label">Domain Subfolders</div>
+        <div class="stat-value" id="statDomainFolders">0</div>
+        <div class="stat-sub">created after dedupe</div>
       </div>
-
       <div class="stat-card">
-        <div class="stat-label">
-          <span>Folders</span>
-          <span class="badge" id="statEmptyBadge">0 empty pruned</span>
-        </div>
-        <div class="stat-value">
-          <span id="statFolderAfter">0</span>
-          <span style="font-size:0.9rem;color:var(--text-soft);font-weight:500;">/ <span id="statFolderBefore">0</span></span>
-        </div>
+        <div class="stat-label">Folders</div>
+        <div class="stat-value" id="statFolderAfter">0</div>
         <div class="stat-sub" id="statModeLabel">Mode: Smart Categories</div>
       </div>
     </div>
 
-    <!-- Tabs & Export Bar -->
     <div class="tabs-bar">
       <div class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="organize">Organize &amp; Rules</button>
-        <button class="tab-btn" data-tab="duplicates">
-          Duplicates <span class="badge badge-warning" id="tabDupBadge">0</span>
-        </button>
-        <button class="tab-btn" data-tab="explorer">
-          Folder Explorer <span class="badge badge-primary" id="tabCountBadge">0</span>
-        </button>
-        <button class="tab-btn" data-tab="hygiene">URL Hygiene &amp; Insights</button>
+        <button class="tab-btn" data-tab="duplicates">Duplicates <span class="badge badge-warning" id="tabDupBadge">0</span></button>
+        <button class="tab-btn" data-tab="explorer">Folder Explorer <span class="badge badge-primary" id="tabCountBadge">0</span></button>
+        <button class="tab-btn" data-tab="domains">Domain Subfolders <span class="badge badge-primary" id="tabDomainBadge">0</span></button>
       </div>
-
-      <div class="export-group">
-        <button class="btn btn-primary btn-sm" id="btnExportHtml">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Export Bookmarks HTML
-        </button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="btnExportHtml">Export Bookmarks HTML</button>
         <button class="btn btn-sm" id="btnExportJson">JSON</button>
         <button class="btn btn-sm" id="btnExportMd">Markdown</button>
         <button class="btn btn-sm" id="btnExportCsv">CSV</button>
       </div>
     </div>
 
-    <!-- TAB 1: Organize & Rules -->
     <div id="tab-organize" class="tab-panel">
       <div class="settings-grid">
-        <!-- Organization Mode -->
         <div class="panel">
-          <div class="panel-header">
-            <h2>1. Organization Strategy</h2>
-          </div>
+          <div class="panel-header"><h2>1. Organization Strategy</h2></div>
           <div class="panel-body">
-            <div class="mode-cards" id="orgModeCards">
-              <label class="mode-card selected">
-                <input type="radio" name="orgMode" value="smart" checked />
-                <div>
-                  <strong>Smart Auto-Categories</strong>
-                  <small>Group bookmarks into tidy topic folders (Development, AI &amp; ML, Design, Reading, Video, Finance, Productivity, etc.).</small>
-                </div>
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <div><strong>Smart Auto-Categories</strong><small>Group bookmarks into tidy topic folders (Development, AI &amp; ML, Design, etc.).</small></div>
+                <span class="switch"><input type="radio" name="orgMode" value="smart" checked /><span class="slider"></span></span>
               </label>
-
-              <label class="mode-card">
-                <input type="radio" name="orgMode" value="keep" />
-                <div>
-                  <strong>Keep Existing Folders (Clean &amp; Dedupe Only)</strong>
-                  <small>Preserve your current folder hierarchy while removing duplicates, cleaning URLs, and pruning empty folders.</small>
-                </div>
+              <label class="toggle-row">
+                <div><strong>Keep Existing Folders</strong><small>Preserve your current hierarchy; dedupe and clean only.</small></div>
+                <span class="switch"><input type="radio" name="orgMode" value="keep" /><span class="slider"></span></span>
               </label>
-
-              <label class="mode-card">
-                <input type="radio" name="orgMode" value="domain" />
-                <div>
-                  <strong>Group by Website Domain</strong>
-                  <small>Create folders for websites with 2+ bookmarks (e.g., <em>github.com</em>, <em>youtube.com</em>) and place singletons in Misc.</small>
-                </div>
+              <label class="toggle-row">
+                <div><strong>Group Entirely by Domain</strong><small>Every folder becomes a domain name.</small></div>
+                <span class="switch"><input type="radio" name="orgMode" value="domain" /><span class="slider"></span></span>
               </label>
             </div>
-
-            <div class="form-row" id="keepUnmatchedRow">
-              <label class="toggle-row" style="width:100%;">
-                <div>
-                  <strong>Keep original folder if uncategorized</strong>
-                  <small>In Smart mode, preserve existing folder name when no topic matches.</small>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="optKeepUnmatched" />
-                  <span class="slider"></span>
-                </span>
-              </label>
-            </div>
-
             <div class="form-row">
-              <div>
-                <strong style="font-size:0.86rem;">Sort Bookmarks Inside Folders</strong>
-              </div>
+              <div><strong style="font-size:.86rem;">Sort Bookmarks Inside Folders</strong></div>
               <select id="optSortOrder">
                 <option value="alpha-asc">Title (A → Z)</option>
                 <option value="alpha-desc">Title (Z → A)</option>
@@ -1145,73 +187,33 @@
           </div>
         </div>
 
-        <!-- Deduplication Rules -->
         <div class="panel">
-          <div class="panel-header">
-            <h2>2. Deduplication Rules</h2>
-          </div>
+          <div class="panel-header"><h2>2. Deduplication Rules</h2></div>
           <div class="panel-body">
             <div class="toggle-list">
               <label class="toggle-row">
-                <div>
-                  <strong>Enable Duplicate Removal</strong>
-                  <small>Automatically collapse duplicate links to a single copy.</small>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="optEnableDedupe" checked />
-                  <span class="slider"></span>
-                </span>
+                <div><strong>Enable Duplicate Removal</strong><small>Collapse duplicate links to a single copy.</small></div>
+                <span class="switch"><input type="checkbox" id="optEnableDedupe" checked /><span class="slider"></span></span>
               </label>
-
               <label class="toggle-row">
-                <div>
-                  <strong>Ignore HTTP vs HTTPS</strong>
-                  <small>Treat <code>http://site.com</code> and <code>https://site.com</code> as duplicates.</small>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="optIgnoreProtocol" checked />
-                  <span class="slider"></span>
-                </span>
+                <div><strong>Ignore HTTP vs HTTPS</strong><small>Treat http://site.com and https://site.com as duplicates.</small></div>
+                <span class="switch"><input type="checkbox" id="optIgnoreProtocol" checked /><span class="slider"></span></span>
               </label>
-
               <label class="toggle-row">
-                <div>
-                  <strong>Ignore <code>www.</code> Subdomain</strong>
-                  <small>Treat <code>www.example.com</code> and <code>example.com</code> as identical.</small>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="optIgnoreWww" checked />
-                  <span class="slider"></span>
-                </span>
+                <div><strong>Ignore <code>www.</code> Subdomain</strong><small>www.example.com ≡ example.com.</small></div>
+                <span class="switch"><input type="checkbox" id="optIgnoreWww" checked /><span class="slider"></span></span>
               </label>
-
               <label class="toggle-row">
-                <div>
-                  <strong>Ignore Trailing Slashes &amp; Tracking Params</strong>
-                  <small>Match URLs even if one has <code>?utm_source=...</code> or a trailing <code>/</code>.</small>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="optIgnoreTrackersMatch" checked />
-                  <span class="slider"></span>
-                </span>
+                <div><strong>Ignore Tracking Params &amp; Trailing Slash</strong><small>Match URLs even with ?utm_source=...</small></div>
+                <span class="switch"><input type="checkbox" id="optIgnoreTrackersMatch" checked /><span class="slider"></span></span>
               </label>
-
               <label class="toggle-row">
-                <div>
-                  <strong>Ignore URL Hash Fragments (<code>#section</code>)</strong>
-                  <small>Match page anchors to the same base URL (off by default for docs).</small>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="optIgnoreHash" />
-                  <span class="slider"></span>
-                </span>
+                <div><strong>Ignore URL Hash (#section)</strong><small>Match anchors to base URL.</small></div>
+                <span class="switch"><input type="checkbox" id="optIgnoreHash" /><span class="slider"></span></span>
               </label>
             </div>
-
             <div class="form-row">
-              <div>
-                <strong style="font-size:0.86rem;">Which duplicate copy to keep?</strong>
-              </div>
+              <div><strong style="font-size:.86rem;">Which duplicate copy to keep?</strong></div>
               <select id="optKeepStrategy">
                 <option value="newest">Newest Added</option>
                 <option value="oldest">Oldest Added</option>
@@ -1222,230 +224,99 @@
           </div>
         </div>
 
-        <!-- Cleaning Options -->
         <div class="panel">
-          <div class="panel-header">
-            <h2>3. URL &amp; Folder Hygiene</h2>
-          </div>
+          <div class="panel-header"><h2>3. Domain Subfolders (after dedupe)</h2></div>
           <div class="panel-body">
             <div class="toggle-list">
               <label class="toggle-row">
-                <div>
-                  <strong>Strip Tracking Parameters</strong>
-                  <small>Clean <code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>mc_eid</code>, <code>igshid</code>, etc. from URLs.</small>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="optStripTrackers" checked />
-                  <span class="slider"></span>
-                </span>
+                <div><strong>Create Subfolders by Domain After Dedupe</strong><small>Once duplicates are collapsed, bookmarks sharing a folder are nested under <code>Parent Folder/domain.com/</code>. This runs <em>after</em> the dedupe operation.</small></div>
+                <span class="switch"><input type="checkbox" id="optDomainSubfolders" checked /><span class="slider"></span></span>
               </label>
-
               <label class="toggle-row">
-                <div>
-                  <strong>Upgrade <code>http://</code> to <code>https://</code></strong>
-                  <small>Skips <code>localhost</code>, local IPs, and <code>javascript:</code> bookmarklets.</small>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="optUpgradeHttps" checked />
-                  <span class="slider"></span>
-                </span>
+                <div><strong>Only When 2+ Bookmarks Share a Domain</strong><small>Singleton domains stay directly in the parent folder.</small></div>
+                <span class="switch"><input type="checkbox" id="optDomainSubMin2" checked /><span class="slider"></span></span>
               </label>
-
               <label class="toggle-row">
-                <div>
-                  <strong>Remove Empty Folders</strong>
-                  <small>Prune folders that contain zero bookmarks after cleanup.</small>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="optRemoveEmpty" checked />
-                  <span class="slider"></span>
-                </span>
+                <div><strong>Strip <code>www.</code> From Subfolder Names</strong><small>www.github.com → github.com.</small></div>
+                <span class="switch"><input type="checkbox" id="optDomainStripWww" checked /><span class="slider"></span></span>
               </label>
-
-              <label class="toggle-row">
-                <div>
-                  <strong>Clean Messy Titles</strong>
-                  <small>Trim extra whitespace and use domain name if a bookmark title is blank.</small>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="optCleanTitles" checked />
-                  <span class="slider"></span>
-                </span>
-              </label>
+            </div>
+            <div class="form-row">
+              <div><strong style="font-size:.86rem;">Minimum bookmarks to create a subfolder</strong></div>
+              <select id="optDomainMinCount">
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="5">5</option>
+              </select>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: Duplicates Inspector -->
     <div id="tab-duplicates" class="tab-panel hidden">
       <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2>Duplicate Groups Inspector</h2>
-            <small style="color:var(--text-muted);" id="dupHeaderSubtitle">Review detected duplicates and choose which copy to keep.</small>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="text" id="dupSearch" placeholder="Filter duplicates..." />
-            <button class="btn btn-sm" id="btnResetManualDups">Reset Custom Choices</button>
-          </div>
-        </div>
+        <div class="panel-header"><h2>Duplicate Groups Inspector</h2></div>
         <div class="panel-body" id="duplicatesContainer"></div>
       </div>
     </div>
 
-    <!-- TAB 3: Folder Explorer -->
     <div id="tab-explorer" class="tab-panel hidden">
-      <div class="panel" style="overflow:hidden;">
-        <div class="explorer">
-          <aside class="folder-sidebar">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 4px;">
-              <strong style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);">Folders</strong>
-              <button class="btn btn-sm btn-ghost" id="btnNewFolder" title="Create new folder">+ New</button>
-            </div>
-            <div id="folderTree"></div>
-          </aside>
-
-          <div class="bookmark-pane">
-            <div class="pane-toolbar">
-              <input type="text" id="explorerSearch" class="search-input" placeholder="Search titles, URLs, or folders..." />
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span id="selectedCountBadge" class="badge badge-primary hidden">0 selected</span>
-                <select id="bulkMoveSelect" class="hidden" aria-label="Move selected to folder"></select>
-                <button class="btn btn-sm hidden" id="btnBulkMove">Move</button>
-                <button class="btn btn-sm btn-danger hidden" id="btnBulkDelete">Delete</button>
-                <button class="btn btn-sm" id="btnRenameFolder" title="Rename current folder">Rename Folder</button>
-              </div>
-            </div>
-            <div class="bookmark-list" id="bookmarkList"></div>
-          </div>
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Organized Tree</h2>
+          <input type="text" id="explorerSearch" placeholder="Search folders or titles..." style="max-width:280px;" />
         </div>
+        <div class="panel-body" id="treeContainer"></div>
       </div>
     </div>
 
-    <!-- TAB 4: URL Hygiene & Insights -->
-    <div id="tab-hygiene" class="tab-panel hidden">
-      <div class="insights-grid">
-        <div class="panel">
-          <div class="panel-header">
-            <h2>Top Websites / Domains</h2>
-          </div>
-          <div class="panel-body" id="topDomainsContainer"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <h2>Cleaned &amp; Upgraded URLs</h2>
-            <span class="badge badge-success" id="cleanedDiffBadge">0</span>
-          </div>
-          <div class="panel-body" style="max-height:420px;overflow-y:auto;" id="cleanedDiffContainer"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <h2>Special Links &amp; Bookmarklets</h2>
-            <span class="badge" id="specialLinksBadge">0</span>
-          </div>
-          <div class="panel-body" style="max-height:360px;overflow-y:auto;" id="specialLinksContainer"></div>
-        </div>
+    <div id="tab-domains" class="tab-panel hidden">
+      <div class="panel">
+        <div class="panel-header"><h2>Domain Subfolders Created After Dedupe</h2><span class="badge badge-primary" id="domainPreviewBadge">0</span></div>
+        <div class="panel-body" id="domainPreviewContainer"></div>
       </div>
     </div>
   </section>
 </main>
-
-<!-- Help Modal -->
-<div class="modal-backdrop hidden" id="helpModal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
-    <div class="modal-header">
-      <h3 id="helpModalTitle">How to Export &amp; Re-Import Browser Bookmarks</h3>
-      <button class="btn btn-sm btn-ghost" data-close-modal="helpModal">✕</button>
-    </div>
-    <div class="modal-body">
-      <h4>Google Chrome / Brave / Edge</h4>
-      <ul>
-        <li>Open Bookmark Manager: press <code>Ctrl+Shift+O</code> (Windows/Linux) or <code>Cmd+Option+B</code> (Mac).</li>
-        <li>Click the <strong>⋮</strong> menu in the top-right corner and choose <strong>Export bookmarks</strong>.</li>
-        <li>Drop the saved <code>.html</code> file into BookmarkSweep.</li>
-        <li>To re-import, use <strong>Import bookmarks</strong> in the same menu.</li>
-      </ul>
-
-      <h4>Mozilla Firefox</h4>
-      <ul>
-        <li>Open Library: press <code>Ctrl+Shift+O</code> (Windows/Linux) or <code>Cmd+Shift+O</code> (Mac).</li>
-        <li>Click <strong>Import and Backup → Export Bookmarks to HTML…</strong> (or <em>Backup…</em> for JSON).</li>
-      </ul>
-
-      <h4>Apple Safari</h4>
-      <ul>
-        <li>In the top menu bar, click <strong>File → Export → Bookmarks…</strong></li>
-        <li>Re-import later via <strong>File → Import From → Bookmarks HTML File…</strong></li>
-      </ul>
-
-      <h4>Privacy Note</h4>
-      <p>BookmarkSweep runs entirely inside your browser tab using JavaScript. No bookmark data is ever uploaded or sent to any server.</p>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-primary btn-sm" data-close-modal="helpModal">Got it</button>
-    </div>
-  </div>
-</div>
-
-<!-- Edit Bookmark Modal -->
-<div class="modal-backdrop hidden" id="editModal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-    <div class="modal-header">
-      <h3 id="editModalTitle">Edit Bookmark</h3>
-      <button class="btn btn-sm btn-ghost" data-close-modal="editModal">✕</button>
-    </div>
-    <div class="modal-body">
-      <input type="hidden" id="editBmId" />
-      <div class="field-group">
-        <label for="editBmTitle">Title</label>
-        <input type="text" id="editBmTitle" />
-      </div>
-      <div class="field-group">
-        <label for="editBmUrl">URL</label>
-        <input type="url" id="editBmUrl" />
-      </div>
-      <div class="field-group">
-        <label for="editBmFolder">Folder</label>
-        <select id="editBmFolder"></select>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-sm" data-close-modal="editModal">Cancel</button>
-      <button class="btn btn-primary btn-sm" id="btnSaveEdit">Save Changes</button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
   'use strict';
 
-  // -----------------------------
-  // State
-  // -----------------------------
+  const CATEGORY_RULES = [
+    { name: 'AI & Machine Learning', domains: ['openai.com','claude.ai','anthropic.com','huggingface.co','perplexity.ai','kaggle.com','arxiv.org','midjourney.com'], keywords: /\b(llm|chatgpt|claude|openai|machine learning|deep learning|neural net|prompt|stable diffusion)\b/i },
+    { name: 'Development & Code', domains: ['github.com','gitlab.com','stackoverflow.com','developer.mozilla.org','npmjs.com','pypi.org','codepen.io','vercel.com','netlify.com','dev.to','news.ycombinator.com','typescriptlang.org','react.dev','nodejs.org','python.org'], keywords: /\b(github|api|documentation|javascript|typescript|python|regex|docker|kubernetes|git |sql|programming|coding|sdk)\b/i },
+    { name: 'Design & Creative', domains: ['figma.com','dribbble.com','behance.net','canva.com','unsplash.com','pexels.com','coolors.co','awwwards.com','webflow.com'], keywords: /\b(figma|ui\/ux|typography|color palette|icons|wireframe|design system|photoshop|stock photo)\b/i },
+    { name: 'Video & Entertainment', domains: ['youtube.com','youtu.be','vimeo.com','twitch.tv','netflix.com','spotify.com','soundcloud.com','imdb.com','steampowered.com'], keywords: /\b(youtube|podcast|playlist|trailer|movie|netflix|spotify|gaming|steam)\b/i },
+    { name: 'Productivity & Tools', domains: ['notion.so','trello.com','linear.app','asana.com','slack.com','docs.google.com','drive.google.com','dropbox.com','airtable.com','miro.com','obsidian.md','todoist.com','1password.com','excalidraw.com','zapier.com'], keywords: /\b(kanban|todo|calendar|workspace|notes|spreadsheet|converter|calculator|password)\b/i },
+    { name: 'Social & Communities', domains: ['reddit.com','twitter.com','x.com','linkedin.com','instagram.com','facebook.com','discord.com','bsky.app','mastodon.social','quora.com'], keywords: /\b(reddit|subreddit|discord|community|forum|linkedin)\b/i },
+    { name: 'News & Reading', domains: ['medium.com','substack.com','nytimes.com','theguardian.com','bbc.com','reuters.com','theverge.com','techcrunch.com','wired.com','arstechnica.com','bloomberg.com'], keywords: /\b(newsletter|article|editorial|journal|news|essay|blog)\b/i },
+    { name: 'Finance & Banking', domains: ['paypal.com','stripe.com','chase.com','vanguard.com','fidelity.com','schwab.com','robinhood.com','coinbase.com','wise.com','tradingview.com','investopedia.com'], keywords: /\b(investing|portfolio|stock market|etf|mortgage|tax|banking|budget|credit card|crypto)\b/i },
+    { name: 'Shopping & Deals', domains: ['amazon.com','ebay.com','etsy.com','target.com','walmart.com','bestbuy.com','aliexpress.com','ikea.com','slickdeals.net'], keywords: /\b(shop|store|buy |price|deal|coupon|wishlist)\b/i },
+    { name: 'Learning & Reference', domains: ['wikipedia.org','coursera.org','udemy.com','edx.org','khanacademy.org','duolingo.com','brilliant.org','archive.org','goodreads.com','scholar.google.com','wolframalpha.com'], keywords: /\b(course|tutorial|cheat ?sheet|encyclopedia|wiki|dictionary|textbook|lecture|guide)\b/i },
+    { name: 'Travel & Food', domains: ['airbnb.com','booking.com','expedia.com','kayak.com','skyscanner.com','tripadvisor.com','maps.google.com','allrecipes.com','seriouseats.com','yelp.com','doordash.com'], keywords: /\b(recipe|cooking|restaurant|flight|hotel|itinerary|travel|baking)\b/i }
+  ];
+
+  const TRACKING_PARAMS = new Set([
+    'utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','utm_reader','utm_name',
+    'fbclid','gclid','gclsrc','dclid','msclkid','twclid','ttclid','yclid',
+    'mc_cid','mc_eid','igshid','_hsenc','_hsmi','mkt_tok','ref_src','ref_url','vero_id','_openstat','spm'
+  ]);
+
+  const ROOT_NAMES = new Set(['bookmarks bar','bookmarks menu','other bookmarks','bookmarks toolbar','favorites bar','mobile bookmarks','bookmarks']);
+
   const state = {
     fileName: '',
-    rawBookmarks: [],       // { id, title, url, addDate, folderPath: string[], icon }
-    rawFolderPaths: [],     // all discovered folder paths (including empty)
-    emptyFoldersCount: 0,
-    duplicateGroups: [],    // [{ normKey, items: [...], keptId }]
-    manualKeepMap: {},      // normKey -> id (user override in Duplicates tab)
-    cleanedDiffs: [],       // { title, oldUrl, newUrl, reasons: [] }
-    workingBookmarks: [],   // final organized bookmarks [{ id, title, url, addDate, folder, origFolder, icon, cleanedReasons }]
-    customFolders: new Set(),
-    hasManualEdits: false,
-    activeTab: 'organize',
-    selectedFolder: '__ALL__',
-    selectedIds: new Set(),
+    rawBookmarks: [],
+    duplicateGroups: [],
+    dedupeRemoved: 0,
+    workingBookmarks: [],
+    folders: new Map(),
+    domainSubfolders: [],
     options: {
       orgMode: 'smart',
-      keepUnmatched: false,
       sortOrder: 'alpha-asc',
       enableDedupe: true,
       ignoreProtocol: true,
@@ -1453,93 +324,18 @@
       ignoreTrackersMatch: true,
       ignoreHash: false,
       keepStrategy: 'newest',
-      stripTrackers: true,
-      upgradeHttps: true,
-      removeEmpty: true,
-      cleanTitles: true
+      domainSubfolders: true,
+      domainSubMin2: true,
+      domainStripWww: true,
+      domainMinCount: 2
     }
   };
 
-  // Safe list of unambiguous tracking parameters
-  const TRACKING_PARAMS = new Set([
-    'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'utm_reader', 'utm_name',
-    'fbclid', 'gclid', 'gclsrc', 'dclid', 'msclkid', 'twclid', 'ttclid', 'yclid',
-    'mc_cid', 'mc_eid', 'igshid', '_hsenc', '_hsmi', 'mkt_tok',
-    'ref_src', 'ref_url', 'vero_id', 'oly_anon_id', 'oly_enc_id', '_openstat', 'spm'
-  ]);
-
-  // Smart categorization rules (ordered by specificity)
-  const CATEGORY_RULES = [
-    {
-      name: 'AI & Machine Learning',
-      domains: ['openai.com', 'chatgpt.com', 'claude.ai', 'anthropic.com', 'huggingface.co', 'perplexity.ai', 'midjourney.com', 'deepmind.google', 'kaggle.com', 'ollama.com', 'replicate.com', 'gemini.google.com', 'arxiv.org', 'stability.ai', 'langchain.com', 'mistral.ai'],
-      keywords: /\b(llm|chatgpt|claude|openai|machine learning|deep learning|neural net|prompt engineering|stable diffusion|hugging ?face)\b/i
-    },
-    {
-      name: 'Development & Code',
-      domains: ['github.com', 'gitlab.com', 'bitbucket.org', 'stackoverflow.com', 'stackexchange.com', 'developer.mozilla.org', 'npmjs.com', 'pypi.org', 'crates.io', 'codepen.io', 'codesandbox.io', 'jsfiddle.net', 'vercel.com', 'netlify.com', 'cloudflare.com', 'aws.amazon.com', 'cloud.google.com', 'azure.microsoft.com', 'docker.com', 'kubernetes.io', 'dev.to', 'news.ycombinator.com', 'lobste.rs', 'caniuse.com', 'regex101.com', 'typescriptlang.org', 'reactjs.org', 'react.dev', 'vuejs.org', 'svelte.dev', 'tailwindcss.com', 'nodejs.org', 'python.org', 'rust-lang.org', 'go.dev', 'w3schools.com', 'localhost'],
-      keywords: /\b(github|api docs|documentation|javascript|typescript|python|css grid|flexbox|regex|docker|kubernetes|git |sql|backend|frontend|devtools|programming|coding|sdk|cli)\b/i
-    },
-    {
-      name: 'Design & Creative',
-      domains: ['figma.com', 'dribbble.com', 'behance.net', 'canva.com', 'unsplash.com', 'pexels.com', 'pixabay.com', 'fonts.google.com', 'fontawesome.com', 'lucide.dev', 'heroicons.com', 'coolors.co', 'colorhunt.co', 'adobe.com', 'awwwards.com', 'framer.com', 'webflow.com', 'sketch.com', 'blender.org', 'svgrepo.com'],
-      keywords: /\b(figma|ui\/ux|typography|color palette|svg icons|wireframe|prototype|design system|illustrator|photoshop|stock photo)\b/i
-    },
-    {
-      name: 'Video & Entertainment',
-      domains: ['youtube.com', 'youtu.be', 'vimeo.com', 'twitch.tv', 'netflix.com', 'spotify.com', 'music.apple.com', 'soundcloud.com', 'bandcamp.com', 'imdb.com', 'letterboxd.com', 'rottentomatoes.com', 'steampowered.com', 'ign.com', 'disneyplus.com', 'hulu.com', 'max.com', 'primevideo.com'],
-      keywords: /\b(youtube|podcast|playlist|trailer|movie|netflix|spotify|gaming|steam|livestream)\b/i
-    },
-    {
-      name: 'Productivity & Tools',
-      domains: ['notion.so', 'notion.site', 'trello.com', 'linear.app', 'asana.com', 'jira.atlassian.com', 'slack.com', 'docs.google.com', 'sheets.google.com', 'drive.google.com', 'calendar.google.com', 'mail.google.com', 'outlook.live.com', 'dropbox.com', 'airtable.com', 'miro.com', 'obsidian.md', 'todoist.com', '1password.com', 'bitwarden.com', 'excalidraw.com', 'calendly.com', 'zapier.com', 'raycast.com', 'evernote.com', 'zoom.us', 'meet.google.com'],
-      keywords: /\b(kanban|todo|calendar|workspace|notes|spreadsheet|converter|calculator|password manager|pomodoro|time tracker)\b/i
-    },
-    {
-      name: 'Social & Communities',
-      domains: ['reddit.com', 'twitter.com', 'x.com', 'linkedin.com', 'instagram.com', 'facebook.com', 'discord.com', 'bsky.app', 'mastodon.social', 'threads.net', 'pinterest.com', 'quora.com', 'tumblr.com', 'tiktok.com', 'whatsapp.com', 'telegram.org'],
-      keywords: /\b(reddit|subreddit|discord|community|forum|linkedin)\b/i
-    },
-    {
-      name: 'News & Reading',
-      domains: ['medium.com', 'substack.com', 'nytimes.com', 'theguardian.com', 'bbc.com', 'bbc.co.uk', 'reuters.com', 'apnews.com', 'theverge.com', 'techcrunch.com', 'wired.com', 'arstechnica.com', 'bloomberg.com', 'economist.com', 'theatlantic.com', 'newyorker.com', 'wsj.com', 'washingtonpost.com', 'npr.org', 'engadget.com', 'pocket.com', 'readwise.io'],
-      keywords: /\b(newsletter|article|editorial|journal|breaking news|essay|blog)\b/i
-    },
-    {
-      name: 'Finance & Banking',
-      domains: ['paypal.com', 'stripe.com', 'chase.com', 'bankofamerica.com', 'wellsfargo.com', 'vanguard.com', 'fidelity.com', 'schwab.com', 'robinhood.com', 'coinbase.com', 'wise.com', 'mint.intuit.com', 'ynab.com', 'finance.yahoo.com', 'tradingview.com', 'investopedia.com', 'irs.gov', 'nerdwallet.com'],
-      keywords: /\b(investing|portfolio|stock market|etf|mortgage|tax|banking|budget|credit card|crypto|401k|retirement)\b/i
-    },
-    {
-      name: 'Shopping & Deals',
-      domains: ['amazon.com', 'amazon.co.uk', 'amazon.de', 'amazon.ca', 'ebay.com', 'etsy.com', 'target.com', 'walmart.com', 'bestbuy.com', 'aliexpress.com', 'ikea.com', 'costco.com', 'newegg.com', 'bhphotovideo.com', 'rei.com', 'slickdeals.net', 'wirecutter.com', 'camelcamelcamel.com'],
-      keywords: /\b(shop|store|buy |price|deal|coupon|wishlist|cart|review: best)\b/i
-    },
-    {
-      name: 'Learning & Reference',
-      domains: ['wikipedia.org', 'en.wikipedia.org', 'coursera.org', 'udemy.com', 'edx.org', 'khanacademy.org', 'duolingo.com', 'brilliant.org', 'mit.edu', 'stanford.edu', 'harvard.edu', 'archive.org', 'goodreads.com', 'scholar.google.com', 'wolframalpha.com', 'merriam-webster.com', 'britannica.com', 'wikihow.com'],
-      keywords: /\b(course|tutorial|cheat ?sheet|encyclopedia|wiki|dictionary|textbook|lecture|syllabus|guide to)\b/i
-    },
-    {
-      name: 'Travel & Food',
-      domains: ['airbnb.com', 'booking.com', 'expedia.com', 'kayak.com', 'skyscanner.com', 'tripadvisor.com', 'maps.google.com', 'rome2rio.com', 'allrecipes.com', 'seriouseats.com', 'bonappetit.com', 'nytcooking.com', 'yelp.com', 'doordash.com', 'ubereats.com'],
-      keywords: /\b(recipe|cooking|restaurant|flight|hotel|itinerary|travel guide|baking)\b/i
-    }
-  ];
-
-  // -----------------------------
-  // Helpers
-  // -----------------------------
-  const $ = (sel) => document.querySelector(sel);
-  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
 
   function escapeHtml(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+    return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
 
   function showToast(msg) {
@@ -1551,1289 +347,440 @@
   }
 
   function safeParseUrl(raw) {
-    try {
-      return new URL(raw);
-    } catch {
-      return null;
-    }
+    try { return new URL(raw); } catch { return null; }
   }
 
-  function isHttpUrl(urlStr) {
-    return /^https?:\/\//i.test(urlStr);
-  }
-
-  function isLocalHost(hostname) {
-    return (
-      hostname === 'localhost' ||
-      hostname.endsWith('.local') ||
-      /^127\./.test(hostname) ||
-      /^192\.168\./.test(hostname) ||
-      /^10\./.test(hostname) ||
-      /^0\.0\.0\.0$/.test(hostname) ||
-      /^\[::1\]$/.test(hostname)
-    );
-  }
-
-  function getDomain(urlStr) {
+  function getDomain(urlStr, stripWww) {
     const u = safeParseUrl(urlStr);
     if (!u || !u.hostname) return '';
-    return u.hostname.replace(/^www\./i, '').toLowerCase();
+    let h = u.hostname.toLowerCase();
+    if (stripWww) h = h.replace(/^www\./i, '');
+    return h;
   }
 
-  function formatDate(unixSeconds) {
-    if (!unixSeconds || isNaN(unixSeconds)) return 'Unknown date';
-    // Handle both seconds (Netscape) and microseconds/milliseconds (Firefox JSON)
-    let ms = Number(unixSeconds);
-    if (ms > 1e14) ms = Math.floor(ms / 1000); // microseconds -> ms
-    else if (ms < 1e11) ms = ms * 1000;       // seconds -> ms
-    const d = new Date(ms);
-    if (isNaN(d.getTime())) return 'Unknown date';
-    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-  }
-
-  function normalizeUnixSeconds(val) {
+  function toUnixSeconds(val) {
     if (!val || isNaN(val)) return 0;
     let n = Number(val);
     if (n > 1e14) return Math.floor(n / 1e6);
-    if (n > 1e11) return Math.floor(n / 1e3);
+    if (n > 1e11) return Math.floor(n / 1000);
     return Math.floor(n);
   }
 
-  function colorForString(str) {
-    const palette = ['#4f46e5', '#0891b2', '#059669', '#d97706', '#dc2626', '#7c3aed', '#db2777', '#2563eb', '#0d9488', '#ea580c'];
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) hash = (hash * 31 + str.charCodeAt(i)) | 0;
-    return palette[Math.abs(hash) % palette.length];
+  function normalizeKey(url, opts) {
+    const u = safeParseUrl(url);
+    if (!u) return url.trim().toLowerCase();
+    let host = u.hostname.toLowerCase();
+    if (opts.ignoreWww) host = host.replace(/^www\./i, '');
+    if (opts.ignoreProtocol) u.protocol = 'https:';
+    let path = u.pathname.replace(/\/+$/, '');
+    let query = '';
+    if (opts.ignoreTrackersMatch) {
+      const kept = [];
+      u.searchParams.forEach((v, k) => {
+        const lk = k.toLowerCase();
+        if (!TRACKING_PARAMS.has(lk) && !lk.startsWith('utm_')) kept.push([k, v]);
+      });
+      kept.sort((a, b) => a[0].localeCompare(b[0]));
+      query = kept.length ? '?' + kept.map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v)).join('&') : '';
+    } else {
+      query = u.search;
+    }
+    const hash = opts.ignoreHash ? '' : u.hash;
+    return host + path + query + hash;
   }
 
-  // -----------------------------
-  // Parsers (Netscape HTML & Firefox JSON)
-  // -----------------------------
-  function parseNetscapeHtml(htmlText) {
-    const doc = new DOMParser().parseFromString(htmlText, 'text/html');
-    const bookmarks = [];
-    const folderPaths = new Set();
-    let idCounter = 1;
-
-    function walkContainer(container, currentPath) {
-      let lastFolderPath = null;
-      const children = Array.from(container.children);
-
-      for (const child of children) {
-        const tag = child.tagName;
-
-        if (tag === 'P' || tag === 'DIV') {
-          walkContainer(child, currentPath);
-          continue;
-        }
-
-        if (tag === 'DT') {
-          // Check direct children of DT
-          const h3 = Array.from(child.children).find(c => c.tagName === 'H3');
-          const a = Array.from(child.children).find(c => c.tagName === 'A');
-          const nestedDl = Array.from(child.children).find(c => c.tagName === 'DL');
-
-          if (h3) {
-            const folderName = h3.textContent.trim() || 'Untitled Folder';
-            const nextPath = [...currentPath, folderName];
-            folderPaths.add(nextPath.join(' / '));
-            lastFolderPath = nextPath;
-
-            if (nestedDl) {
-              walkContainer(nestedDl, nextPath);
-            }
-          } else if (a) {
-            const href = (a.getAttribute('href') || '').trim();
-            if (href) {
-              bookmarks.push({
-                id: 'bm_' + (idCounter++),
-                title: (a.textContent || '').trim(),
-                url: href,
-                addDate: normalizeUnixSeconds(a.getAttribute('add_date')),
-                folderPath: [...currentPath],
-                icon: a.getAttribute('icon') || ''
-              });
-            }
-            if (nestedDl) {
-              walkContainer(nestedDl, currentPath);
-            }
-          } else if (nestedDl) {
-            walkContainer(nestedDl, currentPath);
-          }
-          continue;
-        }
-
-        if (tag === 'DL') {
-          walkContainer(child, lastFolderPath || currentPath);
-          continue;
-        }
-      }
+  function categorize(bm) {
+    const domain = getDomain(bm.url, true);
+    for (const rule of CATEGORY_RULES) {
+      if (rule.domains.some((d) => domain === d || domain.endsWith('.' + d))) return rule.name;
+      if (rule.keywords.test(bm.title)) return rule.name;
     }
+    return null;
+  }
 
-    const rootDl = doc.querySelector('dl');
-    if (rootDl) {
-      walkContainer(rootDl, []);
-    } else {
-      // Fallback: grab any <a> tags
-      doc.querySelectorAll('a[href]').forEach(a => {
-        bookmarks.push({
-          id: 'bm_' + (idCounter++),
-          title: (a.textContent || '').trim(),
-          url: a.getAttribute('href').trim(),
-          addDate: normalizeUnixSeconds(a.getAttribute('add_date')),
-          folderPath: ['Imported'],
-          icon: ''
-        });
+  // ---------- Parsing ----------
+  // Netscape bookmarks HTML uses unclosed <DT> tags. When the browser parses
+  // this, each <DT> gets auto-closed, flattening the intended tree, so a
+  // naive "walk the DT children" approach finds nothing. Instead we query
+  // ALL anchors in the document and rebuild each bookmark's folder path by
+  // walking up its parent chain and collecting <H3> headings. This is robust
+  // for Chrome, Edge, Firefox, Safari, and Brave exports.
+  function parseNetscapeHtml(text) {
+    const doc = new DOMParser().parseFromString(text, 'text/html');
+    const bookmarks = [];
+    const anchors = doc.querySelectorAll('a[href]');
+    for (const a of anchors) {
+      const href = a.getAttribute('href') || '';
+      // Skip placeholder folder entries and javascript/bookmarklet links
+      if (!href || /^(javascript|place|data|about):/i.test(href)) continue;
+
+      // Build folder path: walk up ancestors, gathering H3 folder titles
+      // that are elder siblings within the same DL container.
+      const path = [];
+      let node = a;
+      while (node && node !== doc.body) {
+        if (node.tagName === 'DL') {
+          const parentDt = node.parentElement && node.parentElement.tagName === 'DT' ? node.parentElement : null;
+          const h3 = parentDt ? parentDt.querySelector('h3') : (node.previousElementSibling && node.previousElementSibling.tagName === 'H3' ? node.previousElementSibling : null);
+          if (h3) {
+            const name = h3.textContent.trim();
+            if (name && !ROOT_NAMES.has(name.toLowerCase())) path.unshift(name);
+          }
+        }
+        node = node.parentElement;
+      }
+
+      bookmarks.push({
+        id: 0,
+        title: (a.textContent || '').trim(),
+        url: href,
+        addDate: toUnixSeconds(a.getAttribute('add_date')),
+        icon: a.getAttribute('icon') || '',
+        folderPath: path
       });
     }
-
-    return { bookmarks, folderPaths: Array.from(folderPaths) };
+    // Assign sequential ids AFTER collection so order is stable
+    bookmarks.forEach((b, i) => { b.id = i + 1; });
+    return { bookmarks };
   }
 
-  function parseFirefoxJson(jsonText) {
-    const data = JSON.parse(jsonText);
+  function parseFirefoxJson(text) {
+    const data = JSON.parse(text);
     const bookmarks = [];
-    const folderPaths = new Set();
-    let idCounter = 1;
-
-    const ROOT_LABELS = {
-      menu________: 'Bookmarks Menu',
-      toolbar_____: 'Bookmarks Toolbar',
-      unfiled_____: 'Other Bookmarks',
-      mobile______: 'Mobile Bookmarks'
-    };
-
     function walk(node, path) {
       if (!node || typeof node !== 'object') return;
-      const isFolder = node.typeCode === 2 || node.type === 'text/x-moz-place-container' || Array.isArray(node.children);
-      const isBookmark = (node.typeCode === 1 || node.type === 'text/x-moz-place') && node.uri;
-
-      if (isBookmark) {
-        bookmarks.push({
-          id: 'bm_' + (idCounter++),
-          title: (node.title || '').trim(),
-          url: node.uri.trim(),
-          addDate: normalizeUnixSeconds(node.dateAdded),
-          folderPath: [...path],
-          icon: ''
-        });
-        return;
-      }
-
-      if (isFolder) {
-        let name = (node.title || '').trim();
-        if (!name && node.guid && ROOT_LABELS[node.guid]) name = ROOT_LABELS[node.guid];
-        const nextPath = (name && node.guid !== 'root________') ? [...path, name] : [...path];
-        if (nextPath.length) folderPaths.add(nextPath.join(' / '));
-        if (Array.isArray(node.children)) {
-          node.children.forEach(ch => walk(ch, nextPath));
+      if (node.type === 'text/x-moz-place' || (node.uri && !node.children)) {
+        let url = node.url || node.uri || '';
+        if (url && !/^place:/.test(url)) {
+          bookmarks.push({ id: 0, title: node.title || '', url, addDate: toUnixSeconds(node.dateAdded), icon: '', folderPath: path.slice() });
         }
       }
+      const kids = node.children || [];
+      const nodeName = (node.title || '').toLowerCase();
+      const isRootContainer = ['menu','toolbar','unfiled','mobile'].includes(nodeName) && !node.type;
+      const nextPath = (node.type === 'text/x-moz-place-container' && node.title && !isRootContainer) ? [...path, node.title] : path;
+      for (const kid of kids) walk(kid, nextPath);
     }
-
-    if (Array.isArray(data)) {
-      data.forEach(item => walk(item, []));
-    } else {
-      walk(data, []);
-    }
-
-    return { bookmarks, folderPaths: Array.from(folderPaths) };
+    if (Array.isArray(data)) data.forEach((n) => walk(n, []));
+    else walk(data, []);
+    bookmarks.forEach((b, i) => { b.id = i + 1; });
+    return { bookmarks };
   }
 
-  // -----------------------------
-  // URL Cleaning & Normalization
-  // -----------------------------
-  function cleanUrl(rawUrl, opts) {
-    const reasons = [];
-    if (!isHttpUrl(rawUrl)) {
-      return { url: rawUrl, reasons };
+  // ---------- Dedupe ----------
+  function dedupe(bookmarks, opts) {
+    if (!opts.enableDedupe) return { kept: bookmarks, groups: [], removed: 0 };
+    const map = new Map();
+    for (const bm of bookmarks) {
+      const key = normalizeKey(bm.url, opts);
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(bm);
     }
-
-    const u = safeParseUrl(rawUrl);
-    if (!u) return { url: rawUrl, reasons };
-
-    let changed = false;
-
-    if (opts.upgradeHttps && u.protocol === 'http:' && !isLocalHost(u.hostname)) {
-      u.protocol = 'https:';
-      reasons.push('Upgraded to HTTPS');
-      changed = true;
-    }
-
-    if (opts.stripTrackers) {
-      const toDelete = [];
-      u.searchParams.forEach((_, key) => {
-        const lower = key.toLowerCase();
-        if (TRACKING_PARAMS.has(lower) || lower.startsWith('utm_')) {
-          toDelete.push(key);
-        }
-      });
-      if (toDelete.length > 0) {
-        toDelete.forEach(k => u.searchParams.delete(k));
-        reasons.push(`Stripped ${toDelete.length} tracker${toDelete.length > 1 ? 's' : ''}`);
-        changed = true;
-      }
-    }
-
-    const finalUrl = changed ? u.toString() : rawUrl;
-    return { url: finalUrl, reasons };
-  }
-
-  function normalizeForDedupe(rawUrl, opts) {
-    if (!isHttpUrl(rawUrl)) {
-      return rawUrl.trim();
-    }
-    const u = safeParseUrl(rawUrl);
-    if (!u) return rawUrl.trim().toLowerCase();
-
-    let protocol = opts.ignoreProtocol ? 'https:' : u.protocol.toLowerCase();
-    let host = u.hostname.toLowerCase();
-    if (opts.ignoreWww && host.startsWith('www.')) {
-      host = host.slice(4);
-    }
-    let port = u.port ? ':' + u.port : '';
-    let pathname = u.pathname || '/';
-    if (opts.ignoreTrackersMatch && pathname.length > 1 && pathname.endsWith('/')) {
-      pathname = pathname.replace(/\/+$/, '');
-    }
-
-    // Sort query params & optionally remove trackers for matching
-    const params = [];
-    u.searchParams.forEach((val, key) => {
-      const lower = key.toLowerCase();
-      if (opts.ignoreTrackersMatch && (TRACKING_PARAMS.has(lower) || lower.startsWith('utm_'))) {
-        return;
-      }
-      params.push([key, val]);
-    });
-    params.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
-    const search = params.length
-      ? '?' + params.map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v)).join('&')
-      : '';
-
-    const hash = opts.ignoreHash ? '' : (u.hash || '');
-
-    return `${protocol}//${host}${port}${pathname}${search}${hash}`;
-  }
-
-  // -----------------------------
-  // Smart Categorization
-  // -----------------------------
-  function categorizeBookmark(bm) {
-    if (/^javascript:/i.test(bm.url)) return 'Bookmarklets & Utilities';
-    if (/^(chrome|edge|about|brave|file):/i.test(bm.url)) return 'Browser Internal';
-
-    const domain = getDomain(bm.url);
-    const haystack = `${bm.title} ${bm.url}`;
-
-    for (const rule of CATEGORY_RULES) {
-      if (rule.domains.some(d => domain === d || domain.endsWith('.' + d))) {
-        return rule.name;
-      }
-    }
-    for (const rule of CATEGORY_RULES) {
-      if (rule.keywords && rule.keywords.test(haystack)) {
-        return rule.name;
-      }
-    }
-
-    if (state.options.keepUnmatched && bm.origFolder && bm.origFolder !== 'Root') {
-      return bm.origFolder;
-    }
-    return 'General & Uncategorized';
-  }
-
-  // -----------------------------
-  // Main Processing Pipeline
-  // -----------------------------
-  function runPipeline() {
-    const opts = state.options;
-    const cleanedDiffs = [];
-
-    // 1. Clean URLs and titles
-    const processed = state.rawBookmarks.map((bm, idx) => {
-      const { url: cleanedUrl, reasons } = cleanUrl(bm.url, opts);
-      if (cleanedUrl !== bm.url && reasons.length) {
-        cleanedDiffs.push({
-          title: bm.title || bm.url,
-          oldUrl: bm.url,
-          newUrl: cleanedUrl,
-          reasons
-        });
-      }
-
-      let title = bm.title;
-      if (opts.cleanTitles) {
-        title = title.replace(/\s+/g, ' ').trim();
-        if (!title) {
-          title = getDomain(cleanedUrl) || cleanedUrl.slice(0, 50);
-        }
-      }
-
-      const origFolder = bm.folderPath.length ? bm.folderPath.join(' / ') : 'Root';
-
-      return {
-        id: bm.id,
-        index: idx,
-        title,
-        url: cleanedUrl,
-        origUrl: bm.url,
-        addDate: bm.addDate,
-        folderPath: bm.folderPath,
-        origFolder,
-        icon: bm.icon,
-        cleanedReasons: reasons,
-        normKey: normalizeForDedupe(bm.url, opts)
+    const kept = [];
+    const groups = [];
+    let removed = 0;
+    for (const [key, items] of map) {
+      if (items.length === 1) { kept.push(items[0]); continue; }
+      const score = (b) => {
+        if (opts.keepStrategy === 'newest') return b.addDate;
+        if (opts.keepStrategy === 'oldest') return -b.addDate;
+        if (opts.keepStrategy === 'longest-title') return b.title.length;
+        return -b.id;
       };
-    });
-
-    // 2. Detect Duplicates
-    const groupsMap = new Map();
-    for (const item of processed) {
-      if (!groupsMap.has(item.normKey)) groupsMap.set(item.normKey, []);
-      groupsMap.get(item.normKey).push(item);
+      const sorted = items.slice().sort((a, b) => score(b) - score(a));
+      const winner = sorted[0];
+      kept.push(winner);
+      removed += items.length - 1;
+      groups.push({ key, items, keptId: winner.id });
     }
+    return { kept, groups, removed };
+  }
 
-    const duplicateGroups = [];
-    const droppedIds = new Set();
+  // ---------- Organize ----------
+  function organize(bookmarks, opts) {
+    const folders = new Map();
+    const domainSubfolders = [];
 
-    groupsMap.forEach((items, normKey) => {
-      if (items.length <= 1) return;
-
-      // Determine winner by strategy or manual override
-      let keptId = state.manualKeepMap[normKey];
-      if (!keptId || !items.some(i => i.id === keptId)) {
-        keptId = pickKeptItem(items, opts.keepStrategy).id;
+    if (opts.orgMode === 'keep') {
+      for (const bm of bookmarks) {
+        const path = bm.folderPath && bm.folderPath.length ? bm.folderPath.join('/') : null;
+        const key = path || 'Unsorted';
+        if (!folders.has(key)) folders.set(key, []);
+        folders.get(key).push(bm);
       }
-
-      duplicateGroups.push({ normKey, items, keptId });
-
-      if (opts.enableDedupe) {
-        items.forEach(i => {
-          if (i.id !== keptId) droppedIds.add(i.id);
-        });
-      }
-    });
-
-    // Sort duplicate groups by largest cluster first
-    duplicateGroups.sort((a, b) => b.items.length - a.items.length);
-
-    let survivors = processed.filter(item => !droppedIds.has(item.id));
-
-    // 3. Assign Target Folders based on orgMode
-    if (opts.orgMode === 'smart') {
-      survivors.forEach(item => {
-        item.folder = categorizeBookmark(item);
-      });
-    } else if (opts.orgMode === 'keep') {
-      survivors.forEach(item => {
-        item.folder = item.origFolder;
-      });
     } else if (opts.orgMode === 'domain') {
-      const domainCounts = new Map();
-      survivors.forEach(item => {
-        const d = getDomain(item.url) || 'Other';
-        domainCounts.set(d, (domainCounts.get(d) || 0) + 1);
-      });
-      survivors.forEach(item => {
-        const d = getDomain(item.url);
-        if (!d) {
-          item.folder = /^javascript:/i.test(item.url) ? 'Bookmarklets' : 'Other Links';
-        } else if (domainCounts.get(d) >= 2) {
-          item.folder = d;
-        } else {
-          item.folder = 'Single-Link Websites';
+      for (const bm of bookmarks) {
+        const d = getDomain(bm.url, opts.domainStripWww);
+        const key = d || 'Unsorted';
+        if (!folders.has(key)) folders.set(key, []);
+        folders.get(key).push(bm);
+      }
+    } else {
+      for (const bm of bookmarks) {
+        const cat = categorize(bm) || 'Uncategorized';
+        if (!folders.has(cat)) folders.set(cat, []);
+        folders.get(cat).push(bm);
+      }
+    }
+
+    // Domain subfolders — runs AFTER the dedupe operation, on the surviving set
+    if (opts.domainSubfolders && opts.orgMode !== 'domain') {
+      const minCount = Math.max(opts.domainSubMin2 ? 2 : 1, Number(opts.domainMinCount) || 2);
+      const folderNames = Array.from(folders.keys());
+      for (const folderName of folderNames) {
+        const items = folders.get(folderName);
+        const byDomain = new Map();
+        for (const bm of items) {
+          const d = getDomain(bm.url, opts.domainStripWww) || 'unsorted';
+          if (!byDomain.has(d)) byDomain.set(d, []);
+          byDomain.get(d).push(bm);
         }
-      });
+        const promoted = new Set();
+        for (const [d, list] of byDomain) {
+          if (d === 'unsorted' || list.length < minCount) continue;
+          folders.set(folderName + '/' + d, list);
+          domainSubfolders.push({ parent: folderName, domain: d, count: list.length });
+          promoted.add(d);
+        }
+        if (promoted.size) {
+          folders.set(folderName, items.filter((bm) => !promoted.has(getDomain(bm.url, opts.domainStripWww) || 'unsorted')));
+        }
+      }
     }
 
-    // 4. Sort bookmarks
-    sortBookmarksInPlace(survivors, opts.sortOrder);
+    // Sorting inside folders
+    const cmp = {
+      'alpha-asc': (a, b) => (a.title || a.url).localeCompare(b.title || b.url),
+      'alpha-desc': (a, b) => (b.title || b.url).localeCompare(a.title || a.url),
+      'date-desc': (a, b) => b.addDate - a.addDate,
+      'date-asc': (a, b) => a.addDate - b.addDate,
+      'domain': (a, b) => getDomain(a.url, true).localeCompare(getDomain(b.url, true)),
+      'original': () => 0
+    }[opts.sortOrder] || (() => 0);
 
-    // 5. Empty folder analysis
-    const populatedOrigFolders = new Set(survivors.map(b => b.origFolder));
-    const emptyOrigFolders = state.rawFolderPaths.filter(fp => {
-      // A folder is empty if no bookmark starts with this path
-      return !Array.from(populatedOrigFolders).some(pf => pf === fp || pf.startsWith(fp + ' / '));
-    });
+    for (const list of folders.values()) list.sort(cmp);
 
-    state.duplicateGroups = duplicateGroups;
-    state.cleanedDiffs = cleanedDiffs;
-    state.workingBookmarks = survivors;
-    state.emptyFoldersCount = emptyOrigFolders.length;
-    state.customFolders = new Set();
-
-    // If keep mode and removeEmpty is OFF, retain empty original folders
-    if (opts.orgMode === 'keep' && !opts.removeEmpty) {
-      emptyOrigFolders.forEach(f => state.customFolders.add(f));
-    }
-
-    state.hasManualEdits = false;
-    state.selectedIds.clear();
-
-    // Ensure selectedFolder is still valid
-    const allFolders = getFolderList();
-    if (state.selectedFolder !== '__ALL__' && !allFolders.includes(state.selectedFolder)) {
-      state.selectedFolder = '__ALL__';
-    }
-
-    renderAll();
+    return { folders, domainSubfolders };
   }
 
-  function pickKeptItem(items, strategy) {
-    const copy = [...items];
-    if (strategy === 'newest') {
-      copy.sort((a, b) => (b.addDate || 0) - (a.addDate || 0) || a.index - b.index);
-    } else if (strategy === 'oldest') {
-      copy.sort((a, b) => (a.addDate || Number.MAX_SAFE_INTEGER) - (b.addDate || Number.MAX_SAFE_INTEGER) || a.index - b.index);
-    } else if (strategy === 'longest-title') {
-      copy.sort((a, b) => (b.title || '').length - (a.title || '').length || a.index - b.index);
-    } else {
-      copy.sort((a, b) => a.index - b.index);
-    }
-    return copy[0];
+  function runPipeline() {
+    const d = dedupe(state.rawBookmarks, state.options);
+    state.workingBookmarks = d.kept;
+    state.duplicateGroups = d.groups;
+    state.dedupeRemoved = d.removed;
+    const org = organize(state.workingBookmarks, state.options);
+    state.folders = org.folders;
+    state.domainSubfolders = org.domainSubfolders;
+    render();
   }
 
-  function sortBookmarksInPlace(arr, order) {
-    if (order === 'alpha-asc') {
-      arr.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
-    } else if (order === 'alpha-desc') {
-      arr.sort((a, b) => b.title.localeCompare(a.title, undefined, { sensitivity: 'base' }));
-    } else if (order === 'date-desc') {
-      arr.sort((a, b) => (b.addDate || 0) - (a.addDate || 0));
-    } else if (order === 'date-asc') {
-      arr.sort((a, b) => (a.addDate || 0) - (b.addDate || 0));
-    } else if (order === 'domain') {
-      arr.sort((a, b) => getDomain(a.url).localeCompare(getDomain(b.url)) || a.title.localeCompare(b.title));
-    } else {
-      arr.sort((a, b) => a.index - b.index);
-    }
-  }
-
-  function getFolderList() {
-    const set = new Set(state.customFolders);
-    state.workingBookmarks.forEach(b => set.add(b.folder));
-    return Array.from(set).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
-  }
-
-  // -----------------------------
-  // Rendering
-  // -----------------------------
-  function renderAll() {
-    renderStats();
+  // ---------- Rendering ----------
+  function render() {
+    const total = state.rawBookmarks.length;
+    const after = state.workingBookmarks.length;
+    $('#statRawCount').textContent = total;
+    $('#statAfterCount').textContent = after;
+    $('#statRemovedSummary').textContent = (total - after) + ' removed';
+    $('#statDupCount').textContent = state.duplicateGroups.length;
+    $('#statDupSub').textContent = state.dedupeRemoved + ' redundant copies removed';
+    $('#statDomainFolders').textContent = state.domainSubfolders.length;
+    $('#statFolderAfter').textContent = state.folders.size;
+    $('#statModeLabel').textContent = 'Mode: ' + (state.options.orgMode === 'smart' ? 'Smart Categories' : state.options.orgMode === 'keep' ? 'Keep Existing' : 'By Domain');
+    $('#tabDupBadge').textContent = state.duplicateGroups.length;
+    $('#tabCountBadge').textContent = after;
+    $('#tabDomainBadge').textContent = state.domainSubfolders.length;
+    $('#domainPreviewBadge').textContent = state.domainSubfolders.length;
     renderDuplicates();
-    renderExplorer();
-    renderHygiene();
-    $('#manualEditBanner').classList.toggle('hidden', !state.hasManualEdits);
-  }
-
-  function renderStats() {
-    const rawCount = state.rawBookmarks.length;
-    const afterCount = state.workingBookmarks.length;
-    const removed = rawCount - afterCount;
-
-    const totalDupCopies = state.duplicateGroups.reduce((acc, g) => acc + (g.items.length - 1), 0);
-    const trackersCount = state.cleanedDiffs.filter(d => d.reasons.some(r => r.startsWith('Stripped'))).length;
-    const httpsCount = state.cleanedDiffs.filter(d => d.reasons.some(r => r.includes('HTTPS'))).length;
-
-    const foldersAfter = getFolderList().length;
-    const foldersBefore = Math.max(state.rawFolderPaths.length, 1);
-
-    $('#statFileName').textContent = state.fileName || 'Bookmarks';
-    $('#statRawCount').textContent = rawCount;
-    $('#statAfterCount').textContent = afterCount;
-    $('#statRemovedSummary').textContent = removed > 0 ? `${removed} removed (${Math.round((removed / Math.max(rawCount, 1)) * 100)}% leaner)` : 'No bookmarks removed';
-
-    $('#statDupGroupsBadge').textContent = `${state.duplicateGroups.length} group${state.duplicateGroups.length === 1 ? '' : 's'}`;
-    $('#statDupCount').textContent = totalDupCopies;
-    $('#statDupSub').textContent = state.options.enableDedupe
-      ? `${totalDupCopies} redundant cop${totalDupCopies === 1 ? 'y' : 'ies'} removed`
-      : 'Deduplication currently paused';
-
-    $('#statCleanedCount').textContent = state.cleanedDiffs.length;
-    $('#statCleanedSub').textContent = `${trackersCount} trackers stripped, ${httpsCount} upgraded to HTTPS`;
-
-    $('#statFolderAfter').textContent = foldersAfter;
-    $('#statFolderBefore').textContent = foldersBefore;
-    $('#statEmptyBadge').textContent = state.options.removeEmpty ? `${state.emptyFoldersCount} empty pruned` : `${state.emptyFoldersCount} empty kept`;
-
-    const modeNames = { smart: 'Smart Categories', keep: 'Original Folders', domain: 'By Website Domain' };
-    $('#statModeLabel').textContent = `Mode: ${modeNames[state.options.orgMode]}`;
-
-    $('#tabDupBadge').textContent = totalDupCopies;
-    $('#tabCountBadge').textContent = afterCount;
+    renderTree();
+    renderDomainPreview();
   }
 
   function renderDuplicates() {
-    const container = $('#duplicatesContainer');
-    const query = ($('#dupSearch').value || '').trim().toLowerCase();
-
-    const groups = state.duplicateGroups.filter(g => {
-      if (!query) return true;
-      return g.normKey.toLowerCase().includes(query) ||
-        g.items.some(i => i.title.toLowerCase().includes(query) || i.origFolder.toLowerCase().includes(query));
-    });
-
-    if (state.duplicateGroups.length === 0) {
-      container.innerHTML = `
-        <div class="empty-state">
-          <p style="font-size:1.05rem;font-weight:600;color:var(--success);margin-bottom:6px;">No duplicates detected!</p>
-          <p>All ${state.rawBookmarks.length} bookmarks are unique under your current matching rules.</p>
-        </div>`;
+    const c = $('#duplicatesContainer');
+    if (!state.duplicateGroups.length) {
+      c.innerHTML = '<div class="empty-state">No duplicate groups — or dedupe is disabled. Adjust the rules and re-run.</div>';
       return;
     }
-
-    if (groups.length === 0) {
-      container.innerHTML = `<div class="empty-state"><p>No duplicate groups match "${escapeHtml(query)}".</p></div>`;
-      return;
-    }
-
-    const dedupeOn = state.options.enableDedupe;
-    $('#dupHeaderSubtitle').textContent = dedupeOn
-      ? `Showing ${groups.length} duplicate group${groups.length === 1 ? '' : 's'}. Click "Keep this copy" to override the automatic selection.`
-      : 'Deduplication is currently disabled in Organize & Rules — all copies are being kept.';
-
-    const html = groups.map(group => {
-      const rows = group.items.map(item => {
-        const isKept = !dedupeOn || item.id === group.keptId;
-        const statusBadge = !dedupeOn
-          ? `<span class="badge badge-primary">Kept (Dedupe Off)</span>`
-          : isKept
-            ? `<span class="badge badge-success">Kept</span>`
-            : `<button class="btn btn-sm" data-keep-norm="${escapeHtml(group.normKey)}" data-keep-id="${escapeHtml(item.id)}">Keep this copy</button>`;
-
-        return `
-          <div class="dup-item ${isKept ? 'is-kept' : 'is-dropped'}">
-            <div class="dup-item-info">
-              <div class="dup-item-title">${escapeHtml(item.title || '(Untitled)')}</div>
-              <div class="dup-item-meta">
-                <span>Folder: <strong>${escapeHtml(item.origFolder)}</strong></span>
-                <span>Added: ${escapeHtml(formatDate(item.addDate))}</span>
-                <span style="font-family:var(--mono);">${escapeHtml(item.origUrl)}</span>
-              </div>
-            </div>
-            <div>${statusBadge}</div>
-          </div>`;
-      }).join('');
-
-      return `
-        <div class="dup-group">
-          <div class="dup-group-header">
-            <span class="dup-norm-url">${escapeHtml(group.normKey)}</span>
-            <span class="badge badge-warning">${group.items.length} copies</span>
-          </div>
-          ${rows}
-        </div>`;
-    }).join('');
-
-    container.innerHTML = html;
-  }
-
-  function renderExplorer() {
-    const folders = getFolderList();
-    const counts = new Map();
-    folders.forEach(f => counts.set(f, 0));
-    state.workingBookmarks.forEach(b => {
-      counts.set(b.folder, (counts.get(b.folder) || 0) + 1);
-    });
-
-    // Folder Sidebar
-    const treeEl = $('#folderTree');
-    const allItem = `
-      <div class="folder-item ${state.selectedFolder === '__ALL__' ? 'active' : ''}" data-folder="__ALL__">
-        <div class="folder-item-left">
-          <span>📚</span>
-          <span class="folder-name">All Bookmarks</span>
-        </div>
-        <span class="badge">${state.workingBookmarks.length}</span>
-      </div>`;
-
-    const folderItems = folders.map(f => `
-      <div class="folder-item ${state.selectedFolder === f ? 'active' : ''}" data-folder="${escapeHtml(f)}" title="${escapeHtml(f)}">
-        <div class="folder-item-left">
-          <span>📁</span>
-          <span class="folder-name">${escapeHtml(f)}</span>
-        </div>
-        <span class="badge">${counts.get(f) || 0}</span>
+    c.innerHTML = state.duplicateGroups.map((g, i) => `
+      <div style="margin-bottom:14px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);">
+        <div style="font-weight:600;font-size:.85rem;margin-bottom:6px;">Group ${i + 1} — keeping <span class="badge badge-success">1</span>, removing <span class="badge badge-warning">${g.items.length - 1}</span></div>
+        <div style="font-family:var(--mono);font-size:.75rem;color:var(--text-muted);word-break:break-all;margin-bottom:8px;">${escapeHtml(g.key)}</div>
+        ${g.items.map((b) => `<div style="font-size:.8rem;padding:2px 0;">${b.id === g.keptId ? '✅' : '🗑️'} ${escapeHtml(b.title || b.url)}</div>`).join('')}
       </div>`).join('');
+  }
 
-    treeEl.innerHTML = allItem + folderItems;
+  function renderTree(filter) {
+    const c = $('#treeContainer');
+    const f = (filter || '').toLowerCase();
+    const entries = Array.from(state.folders.entries()).filter(([k]) => !f || k.toLowerCase().includes(f) || state.folders.get(k).some((b) => ((b.title || '') + b.url).toLowerCase().includes(f)));
+    if (!entries.length) { c.innerHTML = '<div class="empty-state">No folders to show.</div>'; return; }
+    const html = entries.map(([name, items]) => `
+      <div style="margin-bottom:14px;">
+        <div style="font-weight:700;font-size:.9rem;margin-bottom:6px;">📁 ${escapeHtml(name)} <span class="badge badge-primary">${items.length}</span></div>
+        ${items.map((b) => `<div style="padding:4px 0 4px 18px;font-size:.83rem;border-left:2px solid var(--border);margin-left:6px;">🔗 <a href="${escapeHtml(b.url)}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;">${escapeHtml(b.title || b.url)}</a></div>`).join('')}
+      </div>`).join('');
+    c.innerHTML = html;
+  }
 
-    // Rename folder button availability
-    const canRename = state.selectedFolder !== '__ALL__';
-    $('#btnRenameFolder').disabled = !canRename;
-
-    // Bulk move dropdown
-    const bulkSel = $('#bulkMoveSelect');
-    bulkSel.innerHTML = folders.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
-
-    // Filtered bookmark list
-    const query = ($('#explorerSearch').value || '').trim().toLowerCase();
-    const visible = state.workingBookmarks.filter(b => {
-      if (state.selectedFolder !== '__ALL__' && b.folder !== state.selectedFolder) return false;
-      if (!query) return true;
-      return b.title.toLowerCase().includes(query) ||
-        b.url.toLowerCase().includes(query) ||
-        b.folder.toLowerCase().includes(query);
-    });
-
-    // Update bulk toolbar visibility
-    const visibleIds = new Set(visible.map(b => b.id));
-    for (const id of Array.from(state.selectedIds)) {
-      if (!state.workingBookmarks.some(b => b.id === id)) state.selectedIds.delete(id);
-    }
-    const selCount = state.selectedIds.size;
-    $('#selectedCountBadge').textContent = `${selCount} selected`;
-    $('#selectedCountBadge').classList.toggle('hidden', selCount === 0);
-    $('#bulkMoveSelect').classList.toggle('hidden', selCount === 0);
-    $('#btnBulkMove').classList.toggle('hidden', selCount === 0);
-    $('#btnBulkDelete').classList.toggle('hidden', selCount === 0);
-
-    const listEl = $('#bookmarkList');
-    if (visible.length === 0) {
-      listEl.innerHTML = `
-        <div class="empty-state">
-          <p>No bookmarks in this view.</p>
-          ${query ? '<p style="font-size:0.82rem;margin-top:4px;">Try clearing your search filter.</p>' : ''}
-        </div>`;
+  function renderDomainPreview() {
+    const c = $('#domainPreviewContainer');
+    if (!state.domainSubfolders.length) {
+      c.innerHTML = '<div class="empty-state">No domain subfolders were created (not enough bookmarks per domain).</div>';
       return;
     }
-
-    const rowsHtml = visible.map(b => {
-      const domain = getDomain(b.url) || 'link';
-      const letter = (domain[0] || b.title[0] || '?').toUpperCase();
-      const bg = colorForString(domain);
-      const checked = state.selectedIds.has(b.id) ? 'checked' : '';
-      const cleanTags = (b.cleanedReasons || []).map(r => `<span class="badge badge-success">${escapeHtml(r)}</span>`).join('');
-      const folderTag = state.selectedFolder === '__ALL__' ? `<span class="badge">${escapeHtml(b.folder)}</span>` : '';
-      const safeHref = /^(https?|mailto):/i.test(b.url) ? b.url : '#';
-
-      return `
-        <div class="bm-row">
-          <input type="checkbox" class="bm-check" data-id="${escapeHtml(b.id)}" ${checked} aria-label="Select ${escapeHtml(b.title)}" />
-          <div class="bm-avatar" style="background:${bg};">${escapeHtml(letter)}</div>
-          <div class="bm-main">
-            <a class="bm-title" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(b.title)}">${escapeHtml(b.title)}</a>
-            <span class="bm-url" title="${escapeHtml(b.url)}">${escapeHtml(b.url)}</span>
-            <div class="bm-tags">
-              ${folderTag}
-              ${b.addDate ? `<span class="badge" title="Date added">${escapeHtml(formatDate(b.addDate))}</span>` : ''}
-              ${cleanTags}
-            </div>
-          </div>
-          <div class="bm-actions">
-            <button class="btn btn-sm btn-ghost" data-edit-id="${escapeHtml(b.id)}" title="Edit bookmark">Edit</button>
-            <button class="btn btn-sm btn-ghost" style="color:var(--danger);" data-delete-id="${escapeHtml(b.id)}" title="Remove bookmark">✕</button>
-          </div>
-        </div>`;
-    }).join('');
-
-    listEl.innerHTML = rowsHtml;
-
-    // Keep track of whether all visible are selected (optional visual only)
-    void visibleIds;
+    c.innerHTML = state.domainSubfolders.map((s) => `
+      <div class="domain-preview-item">
+        <div>📁 ${escapeHtml(s.parent)} / <strong>${escapeHtml(s.domain)}</strong>/</div>
+        <div><span class="badge badge-primary">${s.count} bookmarks</span></div>
+      </div>`).join('');
   }
 
-  function renderHygiene() {
-    // 1. Top Domains
-    const domainCounts = new Map();
-    state.workingBookmarks.forEach(b => {
-      const d = getDomain(b.url);
-      if (d) domainCounts.set(d, (domainCounts.get(d) || 0) + 1);
-    });
-    const sortedDomains = Array.from(domainCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 12);
-    const maxCount = sortedDomains.length ? sortedDomains[0][1] : 1;
-
-    const topDomainsEl = $('#topDomainsContainer');
-    if (sortedDomains.length === 0) {
-      topDomainsEl.innerHTML = '<div class="empty-state"><p>No web domains found.</p></div>';
-    } else {
-      topDomainsEl.innerHTML = sortedDomains.map(([dom, count]) => {
-        const pct = Math.max(6, Math.round((count / maxCount) * 100));
-        return `
-          <div class="domain-bar-row">
-            <div class="domain-bar-label">
-              <strong>${escapeHtml(dom)}</strong>
-              <span style="color:var(--text-muted);">${count} bookmark${count === 1 ? '' : 's'}</span>
-            </div>
-            <div class="domain-bar-track">
-              <div class="domain-bar-fill" style="width:${pct}%"></div>
-            </div>
-          </div>`;
-      }).join('');
+  // ---------- Export ----------
+  function flatten() {
+    const out = [];
+    for (const [name, items] of state.folders) {
+      for (const b of items) out.push({ folder: name.split('/').pop(), fullPath: name, title: b.title || b.url, url: b.url, addDate: b.addDate });
     }
-
-    // 2. Cleaned URLs diff
-    $('#cleanedDiffBadge').textContent = state.cleanedDiffs.length;
-    const diffEl = $('#cleanedDiffContainer');
-    if (state.cleanedDiffs.length === 0) {
-      diffEl.innerHTML = '<div class="empty-state"><p>No URLs needed tracker stripping or HTTPS upgrades.</p></div>';
-    } else {
-      diffEl.innerHTML = state.cleanedDiffs.slice(0, 100).map(d => `
-        <div class="diff-item">
-          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
-            <strong>${escapeHtml(d.title)}</strong>
-            <span>${d.reasons.map(r => `<span class="badge badge-success">${escapeHtml(r)}</span>`).join(' ')}</span>
-          </div>
-          <div class="diff-old">${escapeHtml(d.oldUrl)}</div>
-          <div class="diff-new">${escapeHtml(d.newUrl)}</div>
-        </div>`).join('');
-    }
-
-    // 3. Special links (bookmarklets, localhost, chrome://, invalid URLs)
-    const specials = state.workingBookmarks.filter(b => {
-      if (!isHttpUrl(b.url)) return true;
-      const u = safeParseUrl(b.url);
-      if (!u) return true;
-      return isLocalHost(u.hostname);
-    });
-
-    $('#specialLinksBadge').textContent = specials.length;
-    const specEl = $('#specialLinksContainer');
-    if (specials.length === 0) {
-      specEl.innerHTML = '<div class="empty-state"><p>No bookmarklets, local, or internal browser links detected.</p></div>';
-    } else {
-      specEl.innerHTML = specials.map(b => {
-        let kind = 'Special';
-        if (/^javascript:/i.test(b.url)) kind = 'Bookmarklet';
-        else if (/^(chrome|edge|about|brave):/i.test(b.url)) kind = 'Browser Internal';
-        else if (/^file:/i.test(b.url)) kind = 'Local File';
-        else kind = 'Localhost / LAN';
-
-        return `
-          <div class="diff-item">
-            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:3px;">
-              <strong>${escapeHtml(b.title)}</strong>
-              <span class="badge badge-primary">${kind}</span>
-            </div>
-            <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text-muted);word-break:break-all;">${escapeHtml(b.url.slice(0, 180))}${b.url.length > 180 ? '…' : ''}</div>
-          </div>`;
-      }).join('');
-    }
+    return out;
   }
 
-  // -----------------------------
-  // Exporters
-  // -----------------------------
-  function buildNestedTree(bookmarks, extraFolders) {
-    const root = { name: '', folders: new Map(), items: [] };
-
-    function ensurePath(folderStr) {
-      const parts = folderStr.split(' / ').map(s => s.trim()).filter(Boolean);
-      if (parts.length === 0 || (parts.length === 1 && parts[0] === 'Root')) return root;
-      let node = root;
-      for (const p of parts) {
-        if (!node.folders.has(p)) {
-          node.folders.set(p, { name: p, folders: new Map(), items: [] });
-        }
-        node = node.folders.get(p);
-      }
-      return node;
-    }
-
-    extraFolders.forEach(f => ensurePath(f));
-    bookmarks.forEach(b => {
-      const node = ensurePath(b.folder);
-      node.items.push(b);
-    });
-
-    return root;
-  }
-
-  function exportNetscapeHtml() {
-    const now = Math.floor(Date.now() / 1000);
-    const tree = buildNestedTree(state.workingBookmarks, state.customFolders);
-
-    const lines = [
-      '<!DOCTYPE NETSCAPE-Bookmark-file-1>',
-      '<!-- Exported and cleaned by BookmarkSweep -->',
-      '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">',
-      '<TITLE>Bookmarks</TITLE>',
-      '<H1>Bookmarks</H1>',
-      '<DL><p>'
-    ];
-
-    function emitNode(node, indent) {
-      const pad = '    '.repeat(indent);
-
-      // Emit subfolders sorted alphabetically
-      const subNames = Array.from(node.folders.keys()).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
-      for (const name of subNames) {
-        const sub = node.folders.get(name);
-        lines.push(`${pad}<DT><H3 ADD_DATE="${now}" LAST_MODIFIED="${now}">${escapeHtml(name)}</H3>`);
-        lines.push(`${pad}<DL><p>`);
-        emitNode(sub, indent + 1);
-        lines.push(`${pad}</DL><p>`);
-      }
-
-      // Emit links
-      for (const bm of node.items) {
-        const addAttr = bm.addDate ? ` ADD_DATE="${bm.addDate}"` : ` ADD_DATE="${now}"`;
-        const iconAttr = bm.icon ? ` ICON="${escapeHtml(bm.icon)}"` : '';
-        lines.push(`${pad}<DT><A HREF="${escapeHtml(bm.url)}"${addAttr}${iconAttr}>${escapeHtml(bm.title)}</A>`);
-      }
-    }
-
-    emitNode(tree, 1);
-    lines.push('</DL><p>');
-
-    const outName = `bookmarks-cleaned-${new Date().toISOString().slice(0, 10)}.html`;
-    downloadFile(lines.join('\n'), outName, 'text/html;charset=utf-8');
-    showToast(`Exported ${state.workingBookmarks.length} bookmarks to ${outName}`);
-  }
-
-  function exportJson() {
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      sourceFile: state.fileName,
-      totalBookmarks: state.workingBookmarks.length,
-      bookmarks: state.workingBookmarks.map(b => ({
-        title: b.title,
-        url: b.url,
-        folder: b.folder,
-        addDate: b.addDate || null
-      }))
-    };
-    const outName = `bookmarks-cleaned-${new Date().toISOString().slice(0, 10)}.json`;
-    downloadFile(JSON.stringify(payload, null, 2), outName, 'application/json;charset=utf-8');
-    showToast(`Exported JSON (${state.workingBookmarks.length} bookmarks)`);
-  }
-
-  function exportMarkdown() {
-    const folders = getFolderList();
-    const lines = [`# Cleaned Bookmarks`, ``, `_Exported on ${new Date().toLocaleDateString()} · ${state.workingBookmarks.length} bookmarks_`, ``];
-
-    for (const folder of folders) {
-      const items = state.workingBookmarks.filter(b => b.folder === folder);
-      if (items.length === 0) continue;
-      lines.push(`## ${folder}`);
-      lines.push('');
-      for (const b of items) {
-        const safeTitle = b.title.replace(/[\[\]]/g, '');
-        lines.push(`- [${safeTitle}](${b.url})`);
-      }
-      lines.push('');
-    }
-
-    const outName = `bookmarks-cleaned-${new Date().toISOString().slice(0, 10)}.md`;
-    downloadFile(lines.join('\n'), outName, 'text/markdown;charset=utf-8');
-    showToast(`Exported Markdown (${state.workingBookmarks.length} bookmarks)`);
-  }
-
-  function exportCsv() {
-    const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
-    const rows = [['Title', 'URL', 'Folder', 'Date Added']];
-    for (const b of state.workingBookmarks) {
-      rows.push([b.title, b.url, b.folder, b.addDate ? new Date(b.addDate * 1000).toISOString().slice(0, 10) : '']);
-    }
-    const content = rows.map(r => r.map(csvCell).join(',')).join('\r\n');
-    const outName = `bookmarks-cleaned-${new Date().toISOString().slice(0, 10)}.csv`;
-    downloadFile(content, outName, 'text/csv;charset=utf-8');
-    showToast(`Exported CSV (${state.workingBookmarks.length} bookmarks)`);
-  }
-
-  function downloadFile(content, filename, mime) {
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
+  function download(text, filename, mime) {
+    const blob = new Blob([text], { type: mime });
     const a = document.createElement('a');
-    a.href = url;
+    a.href = URL.createObjectURL(blob);
     a.download = filename;
-    document.body.appendChild(a);
     a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    URL.revokeObjectURL(a.href);
   }
 
-  // -----------------------------
-  // File Loading & Sample Data
-  // -----------------------------
-  function loadParsedData(bookmarks, folderPaths, fileName) {
-    if (!bookmarks || bookmarks.length === 0) {
-      showToast('No bookmarks found in that file. Check that it is a valid HTML or Firefox JSON export.');
-      return;
+  $('#btnExportHtml').addEventListener('click', () => {
+    let html = '<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n';
+    for (const [name, items] of state.folders) {
+      for (const part of name.split('/')) html += `    <DT><H3>${escapeHtml(part)}</H3>\n    <DL><p>\n`;
+      for (const b of items) html += `        <DT><A HREF="${escapeHtml(b.url)}">${escapeHtml(b.title || b.url)}</A>\n`;
+      html += '    </DL><p>\n'.repeat(name.split('/').length);
     }
+    html += '</DL><p>\n';
+    download(html, 'bookmarksweep-organized.html', 'text/html');
+    showToast('Bookmarks HTML exported');
+  });
 
-    state.fileName = fileName;
-    state.rawBookmarks = bookmarks;
-    state.rawFolderPaths = folderPaths;
-    state.manualKeepMap = {};
-    state.selectedFolder = '__ALL__';
-    state.selectedIds.clear();
+  $('#btnExportJson').addEventListener('click', () => {
+    download(JSON.stringify(flatten(), null, 2), 'bookmarksweep.json', 'application/json');
+    showToast('JSON exported');
+  });
 
-    $('#landingView').classList.add('hidden');
-    $('#workspaceView').classList.remove('hidden');
-    $('#btnLoadAnother').classList.remove('hidden');
+  $('#btnExportMd').addEventListener('click', () => {
+    let md = '# Bookmarks\n\n';
+    for (const [name, items] of state.folders) md += `## ${name}\n\n` + items.map((b) => `- [${(b.title || b.url).replace(/[\[\]]/g, '')}](${b.url})`).join('\n') + '\n\n';
+    download(md, 'bookmarksweep.md', 'text/markdown');
+    showToast('Markdown exported');
+  });
 
-    runPipeline();
-    showToast(`Scanned ${bookmarks.length} bookmarks from ${fileName}`);
+  $('#btnExportCsv').addEventListener('click', () => {
+    const csv = ['folder,title,url', ...flatten().map((b) => `"${b.folder.replace(/"/g, '""')}","${b.title.replace(/"/g, '""')}","${b.url.replace(/"/g, '""')}"`)].join('\n');
+    download(csv, 'bookmarksweep.csv', 'text/csv');
+    showToast('CSV exported');
+  });
+
+  // ---------- Events ----------
+  $$('.tab-btn').forEach((b) => b.addEventListener('click', () => {
+    $$('.tab-btn').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    $$('.tab-panel').forEach((p) => p.classList.add('hidden'));
+    $('#tab-' + b.dataset.tab).classList.remove('hidden');
+  }));
+
+  const allControlIds = ['optEnableDedupe','optIgnoreProtocol','optIgnoreWww','optIgnoreTrackersMatch','optIgnoreHash','optDomainSubfolders','optDomainSubMin2','optDomainStripWww','optSortOrder','optKeepStrategy','optDomainMinCount'];
+  for (const id of allControlIds) {
+    $('#' + id).addEventListener('change', () => {
+      state.options.enableDedupe = $('#optEnableDedupe').checked;
+      state.options.ignoreProtocol = $('#optIgnoreProtocol').checked;
+      state.options.ignoreWww = $('#optIgnoreWww').checked;
+      state.options.ignoreTrackersMatch = $('#optIgnoreTrackersMatch').checked;
+      state.options.ignoreHash = $('#optIgnoreHash').checked;
+      state.options.keepStrategy = $('#optKeepStrategy').value;
+      state.options.sortOrder = $('#optSortOrder').value;
+      state.options.domainSubfolders = $('#optDomainSubfolders').checked;
+      state.options.domainSubMin2 = $('#optDomainSubMin2').checked;
+      state.options.domainStripWww = $('#optDomainStripWww').checked;
+      state.options.domainMinCount = Number($('#optDomainMinCount').value);
+      state.options.orgMode = (document.querySelector('input[name="orgMode"]:checked') || {}).value || 'smart';
+      runPipeline();
+    });
   }
 
-  function handleFile(file) {
-    if (!file) return;
+  $$('input[name="orgMode"]').forEach((r) => r.addEventListener('change', () => {
+    state.options.orgMode = r.value;
+    runPipeline();
+  }));
+
+  $('#explorerSearch').addEventListener('input', (e) => renderTree(e.target.value));
+
+  $('#btnLoadAnother').addEventListener('click', () => {
+    $('#workspaceView').classList.add('hidden');
+    $('#landingView').classList.remove('hidden');
+    $('#btnLoadAnother').classList.add('hidden');
+  });
+
+  const dropzone = $('#dropzone');
+  const fileInput = $('#fileInput');
+  $('#btnChooseFile').addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+  fileInput.addEventListener('change', () => fileInput.files[0] && loadFile(fileInput.files[0]));
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+
+  const SAMPLE = [
+    '<!DOCTYPE NETSCAPE-Bookmark-file-1>',
+    '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">',
+    '<TITLE>Bookmarks</TITLE>',
+    '<H1>Bookmarks</H1>',
+    '<DL><p>',
+    '    <DT><H3>Dev</H3>',
+    '    <DL><p>',
+    '        <DT><A HREF="https://github.com" ADD_DATE="1700000000">GitHub</A>',
+    '        <DT><A HREF="https://www.github.com" ADD_DATE="1699000000">GitHub (www)</A>',
+    '        <DT><A HREF="https://github.com/?utm_source=newsletter" ADD_DATE="1699500000">GitHub tracked</A>',
+    '        <DT><A HREF="https://stackoverflow.com" ADD_DATE="1698000000">Stack Overflow</A>',
+    '        <DT><A HREF="http://developer.mozilla.org" ADD_DATE="1697000000">MDN</A>',
+    '    </DL><p>',
+    '    <DT><A HREF="https://openai.com" ADD_DATE="1696000000">OpenAI</A>',
+    '    <DT><A HREF="https://huggingface.co" ADD_DATE="1695000000">Hugging Face</A>',
+    '    <DT><A HREF="https://figma.com" ADD_DATE="1694000000">Figma</A>',
+    '    <DT><A HREF="https://dribbble.com" ADD_DATE="1693000000">Dribbble</A>',
+    '    <DT><A HREF="https://notion.so" ADD_DATE="1692000000">Notion</A>',
+    '    <DT><A HREF="https://reddit.com" ADD_DATE="1691000000">Reddit</A>',
+    '</DL><p>'
+  ].join('\n');
+
+  $('#btnLoadSample').addEventListener('click', () => loadContent(SAMPLE, 'sample-bookmarks.html'));
+
+  function loadFile(file) {
     const reader = new FileReader();
-    reader.onload = () => {
-      const text = String(reader.result || '');
-      try {
-        if (file.name.toLowerCase().endsWith('.json') || text.trim().startsWith('{') || text.trim().startsWith('[')) {
-          const parsed = parseFirefoxJson(text);
-          loadParsedData(parsed.bookmarks, parsed.folderPaths, file.name);
-        } else {
-          const parsed = parseNetscapeHtml(text);
-          loadParsedData(parsed.bookmarks, parsed.folderPaths, file.name);
-        }
-      } catch (err) {
-        console.error(err);
-        showToast('Could not parse file. Please upload a valid browser bookmark export.');
-      }
-    };
+    reader.onload = () => loadContent(reader.result, file.name);
     reader.readAsText(file);
   }
 
-  function loadSampleBookmarks() {
-    const sampleHtml = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
-<TITLE>Bookmarks</TITLE>
-<H1>Bookmarks</H1>
-<DL><p>
-  <DT><H3 ADD_DATE="1680000000">Bookmarks Bar</H3>
-  <DL><p>
-    <DT><A HREF="https://github.com/trending?utm_source=newsletter&utm_medium=email" ADD_DATE="1709000000">GitHub Trending Repositories</A>
-    <DT><A HREF="http://www.github.com/trending/" ADD_DATE="1690000000">GitHub Trending</A>
-    <DT><A HREF="https://developer.mozilla.org/en-US/docs/Web/JavaScript" ADD_DATE="1705000000">MDN Web Docs - JavaScript</A>
-    <DT><A HREF="https://chatgpt.com/?utm_source=bookmark_bar" ADD_DATE="1712000000">ChatGPT</A>
-    <DT><A HREF="https://claude.ai/" ADD_DATE="1713500000">Claude AI Assistant</A>
-    <DT><A HREF="https://www.figma.com/community" ADD_DATE="1701000000">Figma Community UI Kits</A>
-    <DT><A HREF="http://news.ycombinator.com/" ADD_DATE="1685000000">Hacker News</A>
-    <DT><A HREF="https://news.ycombinator.com/?fbclid=IwAR123456" ADD_DATE="1711000000">Hacker News Frontpage</A>
-    <DT><H3 ADD_DATE="1681000000">Unsorted Stuff</H3>
-    <DL><p>
-      <DT><A HREF="https://www.youtube.com/watch?v=dQw4w9WgXcQ&utm_campaign=share" ADD_DATE="1695000000">Classic YouTube Video</A>
-      <DT><A HREF="https://youtube.com/watch?v=dQw4w9WgXcQ" ADD_DATE="1710000000">Classic YouTube Video (HD)</A>
-      <DT><A HREF="https://tailwindcss.com/docs/installation" ADD_DATE="1708000000">Tailwind CSS Documentation</A>
-      <DT><A HREF="https://www.notion.so/" ADD_DATE="1702000000">   Notion Workspace   </A>
-      <DT><A HREF="https://excalidraw.com/" ADD_DATE="1706000000"></A>
-      <DT><A HREF="https://huggingface.co/models" ADD_DATE="1714000000">Hugging Face Models Hub</A>
-      <DT><A HREF="https://www.reddit.com/r/webdev/" ADD_DATE="1703000000">r/webdev Community</A>
-      <DT><A HREF="http://www.amazon.com/dp/B09G9FPHY6?gclid=abc999" ADD_DATE="1699000000">Wireless Keyboard Deal</A>
-      <DT><A HREF="https://www.seriouseats.com/the-best-chocolate-chip-cookies-recipe" ADD_DATE="1704000000">Best Chocolate Chip Cookies Recipe</A>
-      <DT><A HREF="https://en.wikipedia.org/wiki/Algorithms" ADD_DATE="1692000000">Algorithms - Wikipedia</A>
-      <DT><A HREF="https://www.theverge.com/tech?utm_source=twitter" ADD_DATE="1712500000">The Verge — Tech News</A>
-      <DT><A HREF="https://www.vanguard.com/" ADD_DATE="1688000000">Vanguard Index Funds Portfolio</A>
-      <DT><A HREF="https://unsplash.com/t/wallpapers" ADD_DATE="1700000000">Unsplash Free Wallpapers</A>
-    </DL><p>
-    <DT><H3 ADD_DATE="1670000000">Old Project (Empty)</H3>
-    <DL><p>
-    </DL><p>
-  </DL><p>
-  <DT><H3 ADD_DATE="1682000000">Other Bookmarks</H3>
-  <DL><p>
-    <DT><A HREF="https://developer.mozilla.org/en-US/docs/Web/JavaScript/" ADD_DATE="1684000000">JS Docs MDN</A>
-    <DT><A HREF="https://lucide.dev/icons/" ADD_DATE="1711500000">Lucide SVG Icons</A>
-    <DT><A HREF="https://www.perplexity.ai/" ADD_DATE="1714200000">Perplexity AI Search</A>
-    <DT><A HREF="https://www.spotify.com/" ADD_DATE="1697000000">Spotify Web Player</A>
-    <DT><A HREF="https://www.investopedia.com/terms/e/etf.asp" ADD_DATE="1707000000">What Is an ETF? — Investopedia</A>
-    <DT><A HREF="http://localhost:3000/dashboard" ADD_DATE="1713000000">Local Dev Server</A>
-    <DT><A HREF="javascript:(function(){document.designMode=document.designMode==='on'?'off':'on';})()" ADD_DATE="1709500000">Toggle Page Edit Mode</A>
-    <DT><H3 ADD_DATE="1675000000">Archive 2021</H3>
-    <DL><p>
-      <DT><H3 ADD_DATE="1675000100">Empty Subfolder</H3>
-      <DL><p></DL><p>
-    </DL><p>
-  </DL><p>
-</DL><p>`;
-
-    const parsed = parseNetscapeHtml(sampleHtml);
-    loadParsedData(parsed.bookmarks, parsed.folderPaths, 'sample-bookmarks.html');
-  }
-
-  // -----------------------------
-  // Edit Modal & Manual Actions
-  // -----------------------------
-  function openEditModal(id) {
-    const bm = state.workingBookmarks.find(b => b.id === id);
-    if (!bm) return;
-
-    $('#editBmId').value = bm.id;
-    $('#editBmTitle').value = bm.title;
-    $('#editBmUrl').value = bm.url;
-
-    const folders = getFolderList();
-    $('#editBmFolder').innerHTML = folders.map(f => `<option value="${escapeHtml(f)}" ${f === bm.folder ? 'selected' : ''}>${escapeHtml(f)}</option>`).join('');
-
-    $('#editModal').classList.remove('hidden');
-    $('#editBmTitle').focus();
-  }
-
-  function saveEditModal() {
-    const id = $('#editBmId').value;
-    const bm = state.workingBookmarks.find(b => b.id === id);
-    if (!bm) return;
-
-    const title = $('#editBmTitle').value.trim();
-    const url = $('#editBmUrl').value.trim();
-    const folder = $('#editBmFolder').value;
-
-    if (!url) {
-      showToast('URL cannot be empty.');
+  function loadContent(text, name) {
+    state.fileName = name;
+    let parsed;
+    try {
+      if (/\.json$/i.test(name)) parsed = parseFirefoxJson(text);
+      else parsed = parseNetscapeHtml(text);
+    } catch (err) {
+      console.error(err);
+      showToast('Could not parse that file: ' + err.message);
       return;
     }
-
-    bm.title = title || getDomain(url) || url;
-    bm.url = url;
-    bm.folder = folder;
-    state.hasManualEdits = true;
-
-    $('#editModal').classList.add('hidden');
-    renderAll();
-    showToast('Bookmark updated');
+    state.rawBookmarks = parsed.bookmarks.filter((b) => b.url);
+    if (!state.rawBookmarks.length) { showToast('No bookmarks found in that file'); return; }
+    $('#landingView').classList.add('hidden');
+    $('#workspaceView').classList.remove('hidden');
+    $('#btnLoadAnother').classList.remove('hidden');
+    runPipeline();
+    showToast(`Loaded ${state.rawBookmarks.length} bookmarks — dedupe + domain subfolders applied`);
   }
-
-  // -----------------------------
-  // Event Wiring
-  // -----------------------------
-  function initEvents() {
-    const dropzone = $('#dropzone');
-    const fileInput = $('#fileInput');
-
-    $('#btnChooseFile').addEventListener('click', (e) => {
-      e.stopPropagation();
-      fileInput.click();
-    });
-
-    dropzone.addEventListener('click', () => fileInput.click());
-
-    $('#btnLoadSample').addEventListener('click', (e) => {
-      e.stopPropagation();
-      loadSampleBookmarks();
-    });
-
-    $('#btnLoadAnother').addEventListener('click', () => {
-      fileInput.value = '';
-      fileInput.click();
-    });
-
-    fileInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) {
-        handleFile(e.target.files[0]);
-      }
-    });
-
-    ['dragenter', 'dragover'].forEach(evt => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dropzone.classList.add('dragover');
-      });
-    });
-
-    ['dragleave', 'drop'].forEach(evt => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('dragover');
-      });
-    });
-
-    dropzone.addEventListener('drop', (e) => {
-      const file = e.dataTransfer?.files?.[0];
-      if (file) handleFile(file);
-    });
-
-    // Modals
-    $('#btnHelp').addEventListener('click', () => $('#helpModal').classList.remove('hidden'));
-    $$('[data-close-modal]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        $('#' + btn.dataset.closeModal).classList.add('hidden');
-      });
-    });
-    $$('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) backdrop.classList.add('hidden');
-      });
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        $$('.modal-backdrop').forEach(m => m.classList.add('hidden'));
-      }
-    });
-    $('#btnSaveEdit').addEventListener('click', saveEditModal);
-
-    // Tabs
-    $$('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tab = btn.dataset.tab;
-        state.activeTab = tab;
-        $$('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-        $$('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tab}`));
-      });
-    });
-
-    // Rule option bindings
-    $$('input[name="orgMode"]').forEach(radio => {
-      radio.addEventListener('change', () => {
-        state.options.orgMode = radio.value;
-        $$('#orgModeCards .mode-card').forEach(c => {
-          c.classList.toggle('selected', c.querySelector('input').checked);
-        });
-        $('#keepUnmatchedRow').classList.toggle('hidden', radio.value !== 'smart');
-        runPipeline();
-      });
-    });
-
-    const toggleBindings = [
-      ['#optKeepUnmatched', 'keepUnmatched'],
-      ['#optEnableDedupe', 'enableDedupe'],
-      ['#optIgnoreProtocol', 'ignoreProtocol'],
-      ['#optIgnoreWww', 'ignoreWww'],
-      ['#optIgnoreTrackersMatch', 'ignoreTrackersMatch'],
-      ['#optIgnoreHash', 'ignoreHash'],
-      ['#optStripTrackers', 'stripTrackers'],
-      ['#optUpgradeHttps', 'upgradeHttps'],
-      ['#optRemoveEmpty', 'removeEmpty'],
-      ['#optCleanTitles', 'cleanTitles']
-    ];
-
-    toggleBindings.forEach(([sel, key]) => {
-      $(sel).addEventListener('change', (e) => {
-        state.options[key] = e.target.checked;
-        runPipeline();
-      });
-    });
-
-    $('#optSortOrder').addEventListener('change', (e) => {
-      state.options.sortOrder = e.target.value;
-      runPipeline();
-    });
-
-    $('#optKeepStrategy').addEventListener('change', (e) => {
-      state.options.keepStrategy = e.target.value;
-      runPipeline();
-    });
-
-    $('#btnRebuildFromRules').addEventListener('click', () => {
-      runPipeline();
-      showToast('Rebuilt bookmarks from current rules');
-    });
-
-    // Duplicates Inspector actions
-    $('#dupSearch').addEventListener('input', renderDuplicates);
-
-    $('#duplicatesContainer').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-keep-id]');
-      if (!btn) return;
-      const norm = btn.dataset.keepNorm;
-      const id = btn.dataset.keepId;
-      state.manualKeepMap[norm] = id;
-      runPipeline();
-      showToast('Updated kept bookmark copy');
-    });
-
-    $('#btnResetManualDups').addEventListener('click', () => {
-      state.manualKeepMap = {};
-      runPipeline();
-      showToast('Reset duplicate selections to automatic rule');
-    });
-
-    // Explorer actions
-    $('#folderTree').addEventListener('click', (e) => {
-      const item = e.target.closest('.folder-item');
-      if (!item) return;
-      state.selectedFolder = item.dataset.folder;
-      renderExplorer();
-    });
-
-    $('#explorerSearch').addEventListener('input', renderExplorer);
-
-    $('#btnNewFolder').addEventListener('click', () => {
-      const name = prompt('New folder name (use " / " for nested subfolders):');
-      if (!name || !name.trim()) return;
-      const clean = name.trim();
-      state.customFolders.add(clean);
-      state.selectedFolder = clean;
-      state.hasManualEdits = true;
-      renderAll();
-      showToast(`Created folder "${clean}"`);
-    });
-
-    $('#btnRenameFolder').addEventListener('click', () => {
-      if (state.selectedFolder === '__ALL__') return;
-      const oldName = state.selectedFolder;
-      const next = prompt('Rename folder:', oldName);
-      if (!next || !next.trim() || next.trim() === oldName) return;
-      const clean = next.trim();
-
-      state.workingBookmarks.forEach(b => {
-        if (b.folder === oldName) b.folder = clean;
-      });
-      if (state.customFolders.has(oldName)) {
-        state.customFolders.delete(oldName);
-        state.customFolders.add(clean);
-      }
-      state.selectedFolder = clean;
-      state.hasManualEdits = true;
-      renderAll();
-      showToast(`Renamed folder to "${clean}"`);
-    });
-
-    $('#bookmarkList').addEventListener('change', (e) => {
-      if (e.target.classList.contains('bm-check')) {
-        const id = e.target.dataset.id;
-        if (e.target.checked) state.selectedIds.add(id);
-        else state.selectedIds.delete(id);
-        renderExplorer();
-      }
-    });
-
-    $('#bookmarkList').addEventListener('click', (e) => {
-      const editBtn = e.target.closest('[data-edit-id]');
-      if (editBtn) {
-        openEditModal(editBtn.dataset.editId);
-        return;
-      }
-      const delBtn = e.target.closest('[data-delete-id]');
-      if (delBtn) {
-        const id = delBtn.dataset.deleteId;
-        state.workingBookmarks = state.workingBookmarks.filter(b => b.id !== id);
-        state.selectedIds.delete(id);
-        state.hasManualEdits = true;
-        renderAll();
-        showToast('Bookmark removed');
-      }
-    });
-
-    $('#btnBulkMove').addEventListener('click', () => {
-      const target = $('#bulkMoveSelect').value;
-      if (!target || state.selectedIds.size === 0) return;
-      let count = 0;
-      state.workingBookmarks.forEach(b => {
-        if (state.selectedIds.has(b.id)) {
-          b.folder = target;
-          count++;
-        }
-      });
-      state.selectedIds.clear();
-      state.hasManualEdits = true;
-      renderAll();
-      showToast(`Moved ${count} bookmark${count === 1 ? '' : 's'} to "${target}"`);
-    });
-
-    $('#btnBulkDelete').addEventListener('click', () => {
-      const count = state.selectedIds.size;
-      if (count === 0) return;
-      if (!confirm(`Remove ${count} selected bookmark${count === 1 ? '' : 's'}?`)) return;
-      state.workingBookmarks = state.workingBookmarks.filter(b => !state.selectedIds.has(b.id));
-      state.selectedIds.clear();
-      state.hasManualEdits = true;
-      renderAll();
-      showToast(`Removed ${count} bookmark${count === 1 ? '' : 's'}`);
-    });
-
-    // Export buttons
-    $('#btnExportHtml').addEventListener('click', exportNetscapeHtml);
-    $('#btnExportJson').addEventListener('click', exportJson);
-    $('#btnExportMd').addEventListener('click', exportMarkdown);
-    $('#btnExportCsv').addEventListener('click', exportCsv);
-  }
-
-  initEvents();
 })();
 </script>
 </body>
