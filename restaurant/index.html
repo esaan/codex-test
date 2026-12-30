@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Lumen & Oak is a lightweight, modern restaurant website scaffold with menu, reservations, hours, and location sections." />
+  <title>Lumen &amp; Oak — Neighborhood Restaurant</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">L&amp;O</span>
+        <span class="brand-text">Lumen &amp; Oak</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li class="nav-cta">
+            <a class="button button-primary button-small" href="#reserve">Reserve a table</a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="sr-only">Open menu</span>
+        <span class="toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Modern seasonal dining</p>
+          <h1 id="hero-heading">Lumen &amp; Oak</h1>
+          <p class="lead">
+            A calm, design-forward neighborhood restaurant built around locally sourced
+            ingredients, seasonal menus, and thoughtfully crafted hospitality.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#menu">View menu</a>
+            <a class="button button-secondary" href="#reserve">Book a table</a>
+          </div>
+
+          <dl class="hero-facts">
+            <div class="fact">
+              <dt>Hours</dt>
+              <dd>Tue–Sun, 5pm–11pm</dd>
+            </div>
+            <div class="fact">
+              <dt>Reservations</dt>
+              <dd>Recommended for evenings</dd>
+            </div>
+            <div class="fact">
+              <dt>Location</dt>
+              <dd>Historic Arts District</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hero-glow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f8eee4" />
+                <stop offset="1" stop-color="#d8b694" />
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="400" height="400" rx="28" fill="#fffdf9" stroke="#e6d8c9" stroke-width="2" />
+            <circle cx="210" cy="210" r="172" fill="url(#hero-glow)" />
+            <circle cx="210" cy="210" r="118" fill="#fffdf9" stroke="#c98c68" stroke-width="5" />
+            <path d="M118 210h184" stroke="#8c5b3f" stroke-width="5" stroke-linecap="round" />
+            <rect x="128" y="156" width="10" height="108" rx="5" fill="#8c5b3f" />
+            <path d="M128 176h28v62a14 14 0 0 1-28 0z" fill="#fffdf9" stroke="#8c5b3f" stroke-width="5" />
+            <rect x="272" y="156" width="10" height="108" rx="5" fill="#8c5b3f" />
+            <path d="M272 176h40a20 20 0 0 1 0 40h-40z" fill="#8c5b3f" opacity=".28" />
+            <path d="M292 156v108" stroke="#8c5b3f" stroke-width="5" stroke-linecap="round" />
+            <path d="M160 280c22 18 78 18 100 0" stroke="#8c5b3f" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-heading">
+      <div class="wrap section-grid">
+        <div class="section-copy">
+          <p class="eyebrow">About</p>
+          <h2 id="about-heading">A neighborhood table, made simple.</h2>
+          <p>
+            This scaffold is intentionally lightweight: semantic HTML, minimal CSS, and a small amount
+            of vanilla JavaScript. It is easy to customize, fast to load, and ready for a real restaurant
+            to replace the placeholder copy with its own brand, menu, photos, and booking system.
+          </p>
+        </div>
+
+        <div class="feature-list" aria-label="Restaurant highlights">
+          <article class="feature-card">
+            <h3>Seasonal menu</h3>
+            <p>Replace the sample dishes with your own chef-driven offerings and dietary notes.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Local-first structure</h3>
+            <p>All files are plain HTML/CSS/JS, making this easy to deploy on static hosting.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Reserve ready</h3>
+            <p>A clean reservation form is included and can be connected to your preferred backend.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu" aria-labelledby="menu-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Menu</p>
+            <h2 id="menu-heading">Dine with us</h2>
+          </div>
+          <p class="section-intro">
+            Sample categories are included so this scaffold feels realistic. Use filter controls to browse.
+          </p>
+        </div>
+
+        <div class="menu-filters" role="group" aria-label="Filter menu by category">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="starters" aria-pressed="false">Starters</button>
+          <button class="filter-button" type="button" data-filter="mains" aria-pressed="false">Mains</button>
+          <button class="filter-button" type="button" data-filter="desserts" aria-pressed="false">Desserts</button>
+          <button class="filter-button" type="button" data-filter="drinks" aria-pressed="false">Drinks</button>
+        </div>
+
+        <ul class="menu-grid">
+          <li class="menu-item" data-category="starters">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Starter</p>
+                <h3>Whipped Ricotta &amp; Sourdough</h3>
+              </div>
+              <span class="price">$12</span>
+            </div>
+            <p>House-made ricotta, seasonal jam, toasted sourdough, olive oil, and flaky salt.</p>
+          </li>
+
+          <li class="menu-item" data-category="starters">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Starter</p>
+                <h3>Burrata &amp; Heirloom Tomato</h3>
+              </div>
+              <span class="price">$16</span>
+            </div>
+            <p>Creamy burrata, local tomatoes, basil oil, aged balsamic, and cracked pepper.</p>
+          </li>
+
+          <li class="menu-item" data-category="starters">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Starter</p>
+                <h3>Crispy Artichokes</h3>
+              </div>
+              <span class="price">$14</span>
+            </div>
+            <p>Fried artichoke hearts with lemon aioli and preserved herbs.</p>
+          </li>
+
+          <li class="menu-item" data-category="mains">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Main</p>
+                <h3>Wild Mushroom Risotto</h3>
+              </div>
+              <span class="price">$28</span>
+            </div>
+            <p>Carnaroli rice, roasted mushrooms, parmesan, thyme, and truffle oil.</p>
+          </li>
+
+          <li class="menu-item" data-category="mains">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Main</p>
+                <h3>Braised Short Rib</h3>
+              </div>
+              <span class="price">$38</span>
+            </div>
+            <p>Slow-braised beef, root vegetable purée, red wine jus, and charred greens.</p>
+          </li>
+
+          <li class="menu-item" data-category="mains">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Main</p>
+                <h3>Pan-Seared Salmon</h3>
+              </div>
+              <span class="price">$34</span>
+            </div>
+            <p>Crisp-skin salmon, herbed grains, seasonal vegetables, and citrus beurre blanc.</p>
+          </li>
+
+          <li class="menu-item" data-category="desserts">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Dessert</p>
+                <h3>Dark Chocolate Tart</h3>
+              </div>
+              <span class="price">$11</span>
+            </div>
+            <p>Intense chocolate ganache in a crisp pastry shell with flaked sea salt.</p>
+          </li>
+
+          <li class="menu-item" data-category="desserts">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Dessert</p>
+                <h3>Lemon Posset</h3>
+              </div>
+              <span class="price">$9</span>
+            </div>
+            <p>Silky citrus cream set with shortbread and fresh berries.</p>
+          </li>
+
+          <li class="menu-item" data-category="drinks">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Cocktail</p>
+                <h3>Negroni Sbagliato</h3>
+              </div>
+              <span class="price">$14</span>
+            </div>
+            <p>Campari, sweet vermouth, sparkling wine, and orange twist.</p>
+          </li>
+
+          <li class="menu-item" data-category="drinks">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Espresso</p>
+                <h3>Espresso Martini</h3>
+              </div>
+              <span class="price">$16</span>
+            </div>
+            <p>Vodka, coffee liqueur, fresh espresso, and vanilla.</p>
+          </li>
+
+          <li class="menu-item" data-category="drinks">
+            <div class="menu-top">
+              <div>
+                <p class="menu-category">Non-alcoholic</p>
+                <h3>Seasonal Iced Tea</h3>
+              </div>
+              <span class="price">$8</span>
+            </div>
+            <p>Black tea with citrus, mint, and a light touch of honey.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section reviews-section" id="reviews" aria-labelledby="reviews-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Reviews</p>
+            <h2 id="reviews-heading">Guest impressions</h2>
+          </div>
+          <p class="section-intro">Sample quotes for the scaffold. Replace with real testimonials or API data.</p>
+        </div>
+
+        <div class="review-grid">
+          <article class="review-card">
+            <p class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</p>
+            <blockquote>
+              “Beautiful space, thoughtful menu, and an easy flow from evening service to drinks.
+              It feels warm without being noisy.”
+            </blockquote>
+            <p class="review-meta">— Local Guest</p>
+          </article>
+
+          <article class="review-card">
+            <p class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</p>
+            <blockquote>
+              “The short rib is a must. Service is polished, and the room is perfect for a quiet dinner
+              after work.”
+            </blockquote>
+            <p class="review-meta">— Friday Reservation</p>
+          </article>
+
+          <article class="review-card">
+            <p class="stars" aria-label="Rated 4.5 out of 5 stars">★★★★☆</p>
+            <blockquote>
+              “Great seasonal wine list and a menu that feels considered without being fussy.
+              I would return for the dessert alone.”
+            </blockquote>
+            <p class="review-meta">— Tasting Menu Guest</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section visit-section" id="visit" aria-labelledby="visit-heading">
+      <div class="wrap visit-grid">
+        <div>
+          <p class="eyebrow">Visit</p>
+          <h2 id="visit-heading">Hours, location, and contact</h2>
+
+          <div class="info-card">
+            <h3>Hours</h3>
+            <ul class="hours-list">
+              <li><span>Monday</span><span>Closed</span></li>
+              <li><span>Tue–Thu</span><span>5:00 PM – 10:00 PM</span></li>
+              <li><span>Fri–Sat</span><span>5:00 PM – 11:00 PM</span></li>
+              <li><span>Sunday</span><span>4:00 PM – 9:00 PM</span></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Location</h3>
+            <address>
+              Lumen &amp; Oak<br />
+              123 Foundry Lane<br />
+              Arts District, OR 97209
+            </address>
+            <p class="contact-links">
+              <a href="tel:+15551234567">(555) 123-4567</a>
+              <span aria-hidden="true">•</span>
+              <a href="mailto:hello@lumenoak.example">hello@lumenoak.example</a>
+            </p>
+          </div>
+        </div>
+
+        <div id="reserve" class="reserve-card">
+          <p class="eyebrow">Reservations</p>
+          <h3>Reserve a table</h3>
+          <p class="section-intro">
+            This form is front-end only for scaffolding. Connect it to your booking provider, backend API,
+            email service, or CRM when ready.
+          </p>
+
+          <form id="reservation-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="res-name">Name</label>
+                <input id="res-name" name="name" type="text" autocomplete="name" required />
+              </div>
+
+              <div class="field">
+                <label for="res-email">Email</label>
+                <input id="res-email" name="email" type="email" autocomplete="email" required />
+              </div>
+
+              <div class="field">
+                <label for="res-phone">Phone</label>
+                <input id="res-phone" name="phone" type="tel" autocomplete="tel" />
+              </div>
+
+              <div class="field">
+                <label for="res-guests">Guests</label>
+                <select id="res-guests" name="guests" required>
+                  <option value="1">1 guest</option>
+                  <option value="2" selected>2 guests</option>
+                  <option value="3">3 guests</option>
+                  <option value="4">4 guests</option>
+                  <option value="5">5 guests</option>
+                  <option value="6">6 guests</option>
+                  <option value="7+">7+ guests</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="res-date">Date</label>
+                <input id="res-date" name="date" type="date" required />
+              </div>
+
+              <div class="field">
+                <label for="res-time">Time</label>
+                <select id="res-time" name="time" required>
+                  <option value="">Choose a time</option>
+                  <option value="5:00 PM">5:00 PM</option>
+                  <option value="5:30 PM">5:30 PM</option>
+                  <option value="6:00 PM">6:00 PM</option>
+                  <option value="6:30 PM">6:30 PM</option>
+                  <option value="7:00 PM">7:00 PM</option>
+                  <option value="7:30 PM">7:30 PM</option>
+                  <option value="8:00 PM">8:00 PM</option>
+                  <option value="8:30 PM">8:30 PM</option>
+                  <option value="9:00 PM">9:00 PM</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="res-notes">Notes</label>
+                <textarea id="res-notes" name="notes" rows="4" placeholder="Dietary needs, special occasion, accessibility, or other requests"></textarea>
+              </div>
+            </div>
+
+            <button class="button button-primary submit-button" type="submit">Submit reservation request</button>
+            <p id="reservation-confirmation" class="confirmation" role="status" aria-live="polite" tabindex="-1" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final-callout" aria-labelledby="callout-heading">
+      <div class="wrap callout-card">
+        <div>
+          <h2 id="callout-heading">Make this restaurant yours.</h2>
+          <p>
+            Swap the name, color palette, menu items, photos, hours, and reservation integration.
+            The structure is intentionally small so it can grow with a real hospitality brand.
+          </p>
+        </div>
+        <div class="callout-actions">
+          <a class="button button-secondary" href="#menu">Review menu</a>
+          <a class="button button-primary" href="#reserve">Start booking</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Lumen &amp; Oak</p>
+        <p>Seasonal food, quiet design, and warm hospitality.</p>
+      </div>
+      <div>
+        <p class="footer-title">Hours</p>
+        <p>Tue–Sun • Evening service</p>
+      </div>
+      <div>
+        <p class="footer-title">Contact</p>
+        <p><a href="mailto:hello@lumenoak.example">hello@lumenoak.example</a></p>
+        <p><a href="tel:+15551234567">(555) 123-4567</a></p>
+      </div>
+      <div>
+        <p class="footer-title">Scaffold</p>
+        <p>&copy; <span id="year">2026</span> Restaurant demo</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
